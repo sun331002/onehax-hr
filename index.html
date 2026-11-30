@@ -110,12 +110,15 @@
 </head>
 <body class="min-h-screen font-sans antialiased text-slate-800 selection:bg-[#5C88CD] selection:text-white">
 
-  <!-- ==================== CENTER-SCREEN CONFIRMATION & WARNING POPUP ==================== -->
-  <div id="centerToastOverlay" class="hidden fixed inset-0 z-[100] pointer-events-none flex items-center justify-center p-4 bg-slate-900/25 backdrop-blur-[1px]">
-    <div id="centerToastBox" class="pointer-events-auto max-w-md w-full rounded-2xl border-2 px-6 py-4 shadow-2xl text-center transition-all">
+  <!-- ==================== CENTER-SCREEN CONFIRMATION & WARNING POPUP (WITH OK BUTTON) ==================== -->
+  <div id="centerToastOverlay" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/35 backdrop-blur-[1px]">
+    <div id="centerToastBox" class="pointer-events-auto max-w-md w-full rounded-2xl border-2 px-6 py-5 shadow-2xl text-center transition-all">
       <div id="centerToastIcon" class="mx-auto mb-2 w-10 h-10 rounded-full flex items-center justify-center font-black text-lg"></div>
       <h4 id="centerToastTitle" class="text-sm font-extrabold"></h4>
-      <p id="centerToastMsg" class="text-xs font-semibold mt-1 leading-relaxed"></p>
+      <p id="centerToastMsg" class="text-xs font-semibold mt-1.5 leading-relaxed"></p>
+      <div class="mt-4 flex justify-center">
+        <button type="button" id="centerToastOkBtn" class="px-6 py-1.5 rounded-xl text-xs font-extrabold shadow-xs transition cursor-pointer">OK</button>
+      </div>
     </div>
   </div>
 
@@ -1866,35 +1869,65 @@
     const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const DAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-    // ==================== CENTER-SCREEN CONFIRMATION & WARNING POPUP ====================
+    // ==================== CENTER-SCREEN CONFIRMATION & WARNING POPUP (WITH OK BUTTON) ====================
     let toastTimer = null;
+    function hideCenterToast() {
+      const overlay = document.getElementById("centerToastOverlay");
+      if (overlay) overlay.classList.add("hidden");
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+        toastTimer = null;
+      }
+    }
+
+    document.getElementById("centerToastOkBtn").addEventListener("click", hideCenterToast);
+    document.addEventListener("keydown", (e) => {
+      const overlay = document.getElementById("centerToastOverlay");
+      if (overlay && !overlay.classList.contains("hidden") && (e.key === "Escape" || e.key === "Enter")) {
+        e.preventDefault();
+        hideCenterToast();
+      }
+    });
+
     function showToast(msg, isError = false, customTitle = "") {
       const overlay = document.getElementById("centerToastOverlay");
       const box = document.getElementById("centerToastBox");
       const icon = document.getElementById("centerToastIcon");
       const title = document.getElementById("centerToastTitle");
       const body = document.getElementById("centerToastMsg");
+      const okBtn = document.getElementById("centerToastOkBtn");
+
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+        toastTimer = null;
+      }
 
       if (isError) {
-        box.className = "pointer-events-auto max-w-md w-full rounded-2xl border-2 border-rose-500 bg-rose-50 px-6 py-4 shadow-2xl text-center";
+        box.className = "pointer-events-auto max-w-md w-full rounded-2xl border-2 border-rose-500 bg-rose-50 px-6 py-5 shadow-2xl text-center";
         icon.className = "mx-auto mb-2 w-10 h-10 rounded-full bg-rose-600 text-white flex items-center justify-center font-black text-lg";
         icon.textContent = "!";
         title.className = "text-sm font-extrabold text-rose-950";
         title.textContent = customTitle || "Please Check Details";
-        body.className = "text-xs font-semibold text-rose-800 mt-1 leading-relaxed";
+        body.className = "text-xs font-semibold text-rose-800 mt-1.5 leading-relaxed";
+        okBtn.className = "px-7 py-1.5 rounded-xl text-xs font-extrabold bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition cursor-pointer";
       } else {
-        box.className = "pointer-events-auto max-w-md w-full rounded-2xl border-2 border-emerald-500 bg-emerald-50 px-6 py-4 shadow-2xl text-center";
+        box.className = "pointer-events-auto max-w-md w-full rounded-2xl border-2 border-emerald-500 bg-emerald-50 px-6 py-5 shadow-2xl text-center";
         icon.className = "mx-auto mb-2 w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-lg";
         icon.textContent = "✓";
         title.className = "text-sm font-extrabold text-emerald-950";
         title.textContent = customTitle || "Saved Successfully";
-        body.className = "text-xs font-semibold text-emerald-900 mt-1 leading-relaxed";
+        body.className = "text-xs font-semibold text-emerald-900 mt-1.5 leading-relaxed";
+        okBtn.className = "px-7 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition cursor-pointer";
       }
 
       body.textContent = msg;
       overlay.classList.remove("hidden");
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => overlay.classList.add("hidden"), isError ? 4000 : 3000);
+      setTimeout(() => okBtn.focus(), 20);
+
+      // Warnings/errors require explicit "OK" click; green success confirmations also offer "OK" and auto-dismiss after 3.2s
+      if (!isError) {
+        toastTimer = setTimeout(hideCenterToast, 3200);
+      }
     }
 
     // ==================== TITLE CASE, PREFERRED NAME & FIRST-WORD CAPS COMPANY ====================
@@ -1910,7 +1943,7 @@
     }
 
     function normalizeCompanyFullUpper(companyStr) {
-      if (!companyStr) return "-";
+      if (!companyStr || !String(companyStr).trim() || String(companyStr).trim() === "-") return "";
       return String(companyStr).trim().toUpperCase();
     }
 
@@ -2797,7 +2830,7 @@
 
     function filterAndRenderDirectory() {
       const term = document.getElementById("directorySearch").value.toLowerCase();
-      const companyFilter = normalizeCompanyFullUpper(document.getElementById("directoryCompanyFilter").value);
+      const companyFilter = document.getElementById("directoryCompanyFilter").value.trim().toUpperCase();
       const officeFilter = document.getElementById("directoryOfficeFilter").value;
       const canSeePrivate = isSupervisorOrAbove();
 
@@ -3932,7 +3965,7 @@
     function renderLeavePlannerGrid() {
       const year = parseInt(document.getElementById("plannerYearSelect").value, 10);
       const monthIdx = parseInt(document.getElementById("plannerMonthSelect").value, 10) - 1;
-      const companyFilter = normalizeCompanyFullUpper(document.getElementById("plannerCompanyFilter").value);
+      const companyFilter = document.getElementById("plannerCompanyFilter").value.trim().toUpperCase();
       const officeFilter = document.getElementById("plannerOfficeFilter").value;
       const canSeePrivate = isSupervisorOrAbove();
 
@@ -4116,7 +4149,7 @@
 
     async function renderDashboard() {
       if (!isSupervisorOrAbove()) return;
-      const companyFilter = normalizeCompanyFullUpper(document.getElementById("dashCompanyFilter").value);
+      const companyFilter = document.getElementById("dashCompanyFilter").value.trim().toUpperCase();
       const officeFilter = document.getElementById("dashOfficeFilter").value;
 
       const filteredStaff = visibleDirectoryEmployees.filter((e) => {
