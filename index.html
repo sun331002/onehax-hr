@@ -315,6 +315,17 @@
       </button>
     </div>
 
+    <!-- Personal Brought Forward (B/F) Leave Q1 Expiry & 30-Day Countdown Banner -->
+    <div id="personalBfAlertBanner" class="hidden bg-[#F1C436]/30 border-2 border-[#D9AC20] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+      <div class="flex items-center gap-2.5">
+        <span id="personalBfAlertBadge" class="px-2 py-0.5 rounded-lg bg-[#D9AC20] text-slate-950 text-[11px] font-black uppercase tracking-wider">B/F Leave</span>
+        <p id="personalBfAlertText" class="text-xs font-bold text-slate-900"></p>
+      </div>
+      <button type="button" onclick="document.querySelector('[data-tab=leaveTab]').click()" class="px-3 py-1 rounded-lg bg-[#5C88CD] hover:bg-[#436FB5] text-white text-xs font-extrabold">
+        Apply B/F Leave &rarr;
+      </button>
+    </div>
+
     <!-- Employee Notice Board Banner -->
     <div id="employeeNoticeBar" class="hidden bg-[#FAF8F5] border border-[#C5B9A5] rounded-2xl p-3.5 shadow-xs">
       <div class="flex items-center justify-between mb-2">
@@ -444,6 +455,15 @@
           <span id="dashRecoveryCount" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-[#F1C436] text-slate-950">0</span>
         </div>
         <div id="dashRecoveryList" class="space-y-2 text-xs"></div>
+      </div>
+
+      <!-- HR Admin Employee Removal Audit Log -->
+      <div id="dashDeletionAuditCard" class="hidden bg-rose-50/90 border border-rose-300 rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-900">Employee Removal Audit Log (HR Admin)</h3>
+          <span id="dashDeletionAuditCount" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-rose-600 text-white">0</span>
+        </div>
+        <div id="dashDeletionAuditList" class="space-y-1.5 text-xs max-h-40 overflow-y-auto"></div>
       </div>
 
       <!-- Top 5 Metric Cards (Refined Font Proportions) -->
@@ -1090,23 +1110,26 @@
         <!-- Section 4: Leave Entitlements — Days Per Year -->
         <div>
           <h3 class="text-xs font-extrabold uppercase tracking-wide text-[#3A66AD] border-b border-slate-300 pb-1.5 mb-1">4. Leave Entitlements &mdash; Days Per Year</h3>
-          <p class="text-xs font-semibold text-slate-700 mb-3">Key in the entitled number of days per year (e.g. type <strong class="text-slate-950">14</strong> and it auto-formats to <strong class="text-[#3A66AD]">14 Days</strong>; leave blank if not applicable).</p>
+          <p class="text-xs font-semibold text-slate-700 mb-3">
+            Default &lt;2 years tenure: <strong class="text-slate-950">14 Days AL</strong>, <strong class="text-slate-950">14 Days MC</strong>, and <strong class="text-slate-950">60 Days Hospitalisation</strong> (all editable).
+            <span class="text-[#3A66AD]">Emergency Leave (EL) deducts directly from Annual Leave (AL).</span>
+          </p>
           <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-800 mb-1">Annual Leave</label>
-              <input type="text" id="newLeaveAnnual" placeholder="e.g. 14" class="leave-days-input w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900" />
+              <label class="block text-xs font-bold text-slate-800 mb-1">Annual Leave (AL)</label>
+              <input type="text" id="newLeaveAnnual" value="14 Days" placeholder="e.g. 14" class="leave-days-input w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-900" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-800 mb-1">Brought Forward (B/F, Max 5d)</label>
+              <input type="text" id="newLeaveBroughtForward" placeholder="Max 5 (Q1 Exp)" class="leave-days-input w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-800 mb-1">Sick Leave (MC)</label>
-              <input type="text" id="newLeaveSick" placeholder="e.g. 14" class="leave-days-input w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900" />
+              <input type="text" id="newLeaveSick" value="14 Days" placeholder="e.g. 14" class="leave-days-input w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-900" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-800 mb-1">Hospitalisation Leave</label>
-              <input type="text" id="newLeaveHospital" placeholder="e.g. 60" class="leave-days-input w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-800 mb-1">Emergency Leave</label>
-              <input type="text" id="newLeaveEmergency" placeholder="e.g. 3" class="leave-days-input w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900" />
+              <input type="text" id="newLeaveHospital" value="60 Days" placeholder="e.g. 60" class="leave-days-input w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-900" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-800 mb-1">Compassionate Leave</label>
@@ -1116,13 +1139,13 @@
               <label class="block text-xs font-bold text-slate-800 mb-1">Marriage Leave</label>
               <input type="text" id="newLeaveMarriage" placeholder="e.g. 3" class="leave-days-input w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900" />
             </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-800 mb-1">Maternity Leave</label>
-              <input type="text" id="newLeaveMaternity" placeholder="e.g. 98" class="leave-days-input w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900" />
+            <div id="newLeaveMaternityWrap">
+              <label class="block text-xs font-bold text-slate-800 mb-1">Maternity Leave (Female Only)</label>
+              <input type="text" id="newLeaveMaternity" value="98 Days" placeholder="98 Days" class="leave-days-input w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-900" />
             </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-800 mb-1">Paternity Leave</label>
-              <input type="text" id="newLeavePaternity" placeholder="e.g. 7" class="leave-days-input w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900" />
+            <div id="newLeavePaternityWrap" class="hidden">
+              <label class="block text-xs font-bold text-slate-800 mb-1">Paternity Leave (Male Only)</label>
+              <input type="text" id="newLeavePaternity" placeholder="7 Days" class="leave-days-input w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-900" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-800 mb-1">Replacement Leave</label>
@@ -1143,16 +1166,19 @@
       </form>
     </section>
 
-    <!-- ==================== TAB 6: COMPANY LIVE LEAVE PLANNER GRID (FIT TO PAGE, NO LEFT/RIGHT SCROLL, PREFERRED NAME + 1ST WORD CAPS COMPANY) ==================== -->
+    <!-- ==================== TAB 6: COMPANY LIVE LEAVE PLANNER GRID (MOBILE & DESKTOP RESPONSIVE + KL HOLIDAYS) ==================== -->
     <section id="plannerTab" class="tab-panel hidden bg-[#FAF8F5] rounded-2xl shadow-xs border border-[#C5B9A5] p-4 md:p-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
         <div>
           <h2 class="text-base font-extrabold text-slate-900">Company Live Leave Planner</h2>
           <p class="text-xs font-medium text-slate-600">
-            Group-wide attendance &amp; leave schedule across Cheras &amp; Serdang (private leave reasons hidden under Malaysian PDPA).
+            Group-wide schedule across Cheras &amp; Serdang &bull; <span class="font-bold text-amber-800">PH = National &amp; KL Holiday (Excl. Thaipusam)</span> &bull; <span class="font-bold text-[#3A66AD]">ATLAS Production Sat: 9am–1pm (0.5d)</span>
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="openHolidayModalBtn" class="px-2.5 py-1.5 bg-[#F1C436]/35 hover:bg-[#F1C436] border border-[#D9AC20] rounded-xl text-xs font-extrabold text-slate-950 transition">
+            KL Public Holidays
+          </button>
           <select id="plannerCompanyFilter" class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-900">
             <option value="">ALL COMPANIES</option>
             <option value="ATLAS MARKING SDN BHD">ATLAS MARKING SDN BHD</option>
@@ -1187,13 +1213,34 @@
         </div>
       </div>
 
-      <div class="w-full border border-slate-300 rounded-xl bg-white overflow-hidden">
-        <table id="leavePlannerGridTable" class="w-full table-fixed text-left border-collapse text-[10px]">
+      <div class="w-full overflow-x-auto border border-slate-300 rounded-xl bg-white">
+        <table id="leavePlannerGridTable" class="w-full min-w-[940px] md:min-w-0 md:table-fixed text-left border-collapse text-[10px]">
           <thead id="leavePlannerGridHead" class="bg-[#EFECE6] text-slate-800 border-b border-slate-300"></thead>
           <tbody id="leavePlannerGridBody" class="divide-y divide-slate-200 text-slate-800"></tbody>
         </table>
       </div>
     </section>
+
+    <!-- National & Kuala Lumpur Public Holidays Modal (Excl. Thaipusam) -->
+    <div id="holidayModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+      <div class="bg-[#FAF8F5] rounded-2xl border border-[#C5B9A5] w-full max-w-lg p-5 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">National &amp; Kuala Lumpur Public Holidays (<span id="holidayModalYearLabel">2026</span>)</h3>
+            <p class="text-[11px] font-semibold text-amber-800">Thaipusam is excluded per company policy. Holidays are auto-skipped on leave deductions.</p>
+          </div>
+          <button type="button" id="closeHolidayModalBtn" class="text-slate-500 hover:text-slate-900 text-xl font-bold px-2">&times;</button>
+        </div>
+
+        <div id="hrAddHolidayForm" class="hidden mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 bg-[#EFECE6] p-2.5 rounded-xl border border-[#C5B9A5]">
+          <input type="text" readonly id="newHolidayDateInput" placeholder="Date (dd-mmm-yyyy)" class="date-picker-input cursor-pointer px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-900" />
+          <input type="text" id="newHolidayNameInput" placeholder="Holiday Name (e.g. Special Holiday)" class="force-sentence px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs text-slate-900" />
+          <button type="button" id="saveCustomHolidayBtn" class="bg-[#5C88CD] hover:bg-[#436FB5] text-white font-extrabold py-1.5 px-3 rounded-lg text-xs">+ Add Holiday</button>
+        </div>
+
+        <div id="holidayModalList" class="mt-3 max-h-64 overflow-y-auto divide-y divide-slate-200 text-xs bg-white rounded-xl border border-slate-200 px-3"></div>
+      </div>
+    </div>
 
     <!-- ==================== TAB 7: LEAVE APPLICATION & APPROVAL QUEUE ==================== -->
     <section id="leaveTab" class="tab-panel hidden space-y-5">
@@ -1206,6 +1253,11 @@
             </p>
           </div>
           <div id="myLeaveBalanceSummary" class="flex flex-wrap gap-2 text-xs font-bold"></div>
+        </div>
+
+        <div class="mt-3 bg-[#EFECE6]/80 border border-[#C5B9A5] rounded-xl px-3.5 py-2.5 text-[11px] font-medium text-slate-800 space-y-1">
+          <div><strong class="text-[#2E5899]">Work-Week &amp; Holiday Rule:</strong> Standard 5-day week (Mon&ndash;Fri) for all staff; <strong>ATLAS Production Operators &amp; Production Supervisors</strong> work <strong>0.5 day on Saturdays (9:00 AM &ndash; 1:00 PM)</strong>. National &amp; KL Public Holidays (excluding Thaipusam) are auto-skipped.</div>
+          <div><strong class="text-amber-900">Parental &amp; Carry-Forward Policy:</strong> <strong>Paternity Leave (7 consecutive days)</strong> &amp; <strong>Maternity Leave (98 consecutive days)</strong> run in continuous calendar days (<strong>including weekends &amp; Public Holidays</strong>). Unused AL Brought Forward (max 5 days) must be cleared before <strong>01-Apr</strong>.</div>
         </div>
 
         <form id="applyLeaveForm" class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3.5">
@@ -1258,7 +1310,8 @@
             <input type="text" id="leaveReasonInput" required placeholder="Enter specific reason or Google Drive MC link..." class="force-sentence w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900" />
           </div>
 
-          <div class="flex items-end">
+          <div class="flex flex-col justify-end gap-1">
+            <span id="leaveCalcPreviewBadge" class="text-center text-[11px] font-extrabold text-[#2E5899] bg-[#5C88CD]/10 border border-[#5C88CD]/30 rounded-lg py-0.5">Deducted: -</span>
             <button type="submit" id="submitLeaveBtn" class="w-full bg-[#5C88CD] hover:bg-[#436FB5] text-white font-extrabold py-1.5 px-4 rounded-xl text-xs shadow-xs transition">
               Submit Leave Request
             </button>
@@ -1521,15 +1574,21 @@
 
         <!-- Leave Entitlements & Live Balance in Modal -->
         <div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#3A66AD]">Leave Entitlements &mdash; Days Per Year</h4>
             <span id="modalLiveLeaveStats" class="text-xs font-bold text-emerald-800"></span>
           </div>
+          <p class="text-[11px] font-semibold text-slate-600 mb-2.5">Emergency Leave (EL) deducts directly from Annual Leave (AL). Brought Forward (B/F) AL max 5 Days (void if unused before 01-Apr).</p>
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
             <div>
-              <label class="block font-bold text-slate-800 mb-1">Annual Leave</label>
+              <label class="block font-bold text-slate-800 mb-1">Annual Leave (AL)</label>
               <input type="text" data-edit-field="leaveAnnual" id="editLeaveAnnual" class="emp-edit-input leave-days-input w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900" />
               <div id="hist-leaveAnnual" class="hidden mt-1 text-[10px] font-medium bg-[#F1C436]/25 border border-[#D9AC20] text-slate-900 rounded px-1.5 py-0.5"></div>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-800 mb-1">Brought Forward (B/F, Max 5d)</label>
+              <input type="text" data-edit-field="leaveBroughtForward" id="editLeaveBroughtForward" class="emp-edit-input leave-days-input w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900" />
+              <div id="hist-leaveBroughtForward" class="hidden mt-1 text-[10px] font-medium bg-[#F1C436]/25 border border-[#D9AC20] text-slate-900 rounded px-1.5 py-0.5"></div>
             </div>
             <div>
               <label class="block font-bold text-slate-800 mb-1">Sick Leave (MC)</label>
@@ -1542,11 +1601,6 @@
               <div id="hist-leaveHospital" class="hidden mt-1 text-[10px] font-medium bg-[#F1C436]/25 border border-[#D9AC20] text-slate-900 rounded px-1.5 py-0.5"></div>
             </div>
             <div>
-              <label class="block font-bold text-slate-800 mb-1">Emergency Leave</label>
-              <input type="text" data-edit-field="leaveEmergency" id="editLeaveEmergency" class="emp-edit-input leave-days-input w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900" />
-              <div id="hist-leaveEmergency" class="hidden mt-1 text-[10px] font-medium bg-[#F1C436]/25 border border-[#D9AC20] text-slate-900 rounded px-1.5 py-0.5"></div>
-            </div>
-            <div>
               <label class="block font-bold text-slate-800 mb-1">Compassionate</label>
               <input type="text" data-edit-field="leaveCompassionate" id="editLeaveCompassionate" class="emp-edit-input leave-days-input w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900" />
               <div id="hist-leaveCompassionate" class="hidden mt-1 text-[10px] font-medium bg-[#F1C436]/25 border border-[#D9AC20] text-slate-900 rounded px-1.5 py-0.5"></div>
@@ -1556,13 +1610,13 @@
               <input type="text" data-edit-field="leaveMarriage" id="editLeaveMarriage" class="emp-edit-input leave-days-input w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900" />
               <div id="hist-leaveMarriage" class="hidden mt-1 text-[10px] font-medium bg-[#F1C436]/25 border border-[#D9AC20] text-slate-900 rounded px-1.5 py-0.5"></div>
             </div>
-            <div>
-              <label class="block font-bold text-slate-800 mb-1">Maternity Leave</label>
+            <div id="editLeaveMaternityWrap">
+              <label class="block font-bold text-slate-800 mb-1">Maternity (Female Only)</label>
               <input type="text" data-edit-field="leaveMaternity" id="editLeaveMaternity" class="emp-edit-input leave-days-input w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900" />
               <div id="hist-leaveMaternity" class="hidden mt-1 text-[10px] font-medium bg-[#F1C436]/25 border border-[#D9AC20] text-slate-900 rounded px-1.5 py-0.5"></div>
             </div>
-            <div>
-              <label class="block font-bold text-slate-800 mb-1">Paternity Leave</label>
+            <div id="editLeavePaternityWrap">
+              <label class="block font-bold text-slate-800 mb-1">Paternity (Male Only)</label>
               <input type="text" data-edit-field="leavePaternity" id="editLeavePaternity" class="emp-edit-input leave-days-input w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-900" />
               <div id="hist-leavePaternity" class="hidden mt-1 text-[10px] font-medium bg-[#F1C436]/25 border border-[#D9AC20] text-slate-900 rounded px-1.5 py-0.5"></div>
             </div>
@@ -1791,7 +1845,12 @@
       <div class="shrink-0 bg-[#EFECE6] border-t border-[#C5B9A5] px-5 py-3 space-y-2">
         <div id="modalInlineError" class="hidden bg-rose-50 border border-rose-400 text-rose-800 text-xs font-bold px-3.5 py-2 rounded-xl"></div>
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <span class="text-xs font-semibold text-slate-700">Viewing: <strong id="modalFooterEmpName" class="text-slate-950">-</strong></span>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-xs font-semibold text-slate-700">Viewing: <strong id="modalFooterEmpName" class="text-slate-950">-</strong></span>
+            <button type="button" id="openDeleteEmpModalBtn" class="hidden px-3 py-1 text-xs font-extrabold text-rose-700 bg-rose-100 hover:bg-rose-600 hover:text-white border border-rose-400 rounded-xl transition">
+              Remove Employee
+            </button>
+          </div>
           <div class="flex items-center gap-2.5">
             <button type="button" id="closeModalBottomBtn" class="px-4 py-1.5 text-xs font-bold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 rounded-xl transition">
               Close
@@ -1801,6 +1860,37 @@
             </button>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== REMOVE EMPLOYEE CONFIRMATION MODAL (HR ADMIN ONLY — MANDATORY REASON) ==================== -->
+  <div id="deleteEmpModal" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-[#FAF8F5] rounded-2xl border-2 border-rose-500 w-full max-w-md p-5 shadow-2xl">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center font-black text-sm">!</span>
+        <div>
+          <h3 class="text-base font-extrabold text-rose-950">Remove Employee Record</h3>
+          <p class="text-xs font-semibold text-rose-800">Permanent deletion for test cleanup or invalid accounts.</p>
+        </div>
+      </div>
+      <div class="mt-3.5 space-y-3 text-xs">
+        <p class="text-slate-700 leading-relaxed">
+          You are about to remove <strong id="deleteTargetEmpSummary" class="text-slate-950">-</strong> and clean up their profile, vault, leave, and KPI records.
+        </p>
+        <div>
+          <label class="block font-bold text-slate-800 mb-1">Confirm Login ID <span class="text-rose-600 font-bold">*</span> (Type <strong id="deleteExpectedIdLabel" class="text-rose-700">-</strong>)</label>
+          <input type="text" id="deleteConfirmEmpIdInput" placeholder="Enter exact Login ID..." class="force-caps w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-900" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-800 mb-1">Mandatory Reason for Removal <span class="text-rose-600 font-bold">*</span></label>
+          <textarea id="deleteConfirmReasonInput" rows="2" placeholder="e.g. Test account cleanup / Duplicate entry / Did not report for duty..." class="force-sentence w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900"></textarea>
+        </div>
+        <p id="deleteEmpErrorMsg" class="hidden font-bold text-rose-800 bg-rose-50 border border-rose-300 rounded-xl p-2"></p>
+      </div>
+      <div class="mt-4 flex justify-end gap-2">
+        <button type="button" id="cancelDeleteEmpBtn" class="px-3.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-200 hover:bg-slate-300 rounded-xl">Cancel</button>
+        <button type="button" id="confirmDeleteEmpBtn" class="px-4 py-1.5 text-xs font-extrabold text-white bg-rose-600 hover:bg-rose-700 rounded-xl shadow-xs">Permanently Remove</button>
       </div>
     </div>
   </div>
@@ -1828,7 +1918,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, EmailAuthProvider, reauthenticateWithCredential, updatePassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, getDocs, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, deleteDoc, collection, getDocs, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDFtUhpv9nfkeE0s7jLIDuCBNXFrFDmtO0",
@@ -1857,8 +1947,111 @@
     let lookupData = {
       offices: ["Cheras", "Serdang"],
       departments: ["Accounts", "Administration", "Design", "Human Resources", "IT", "Logistics", "Management", "Marketing", "Operations", "Personal Assistant", "Production", "QA / QC", "Sales", "Sales & Marketing"],
-      jobTitles: ["Designer", "Designer Manager", "Executive", "Finance Executive", "HR Executive", "Manager", "Marketing Executive", "Operation Manager", "Operator", "Sales Executive", "Sales Manager", "Senior Sales", "Supervisor", "Technician"]
+      jobTitles: ["Designer", "Designer Manager", "Executive", "Finance Executive", "HR Executive", "Manager", "Marketing Executive", "Operation Manager", "Production Operator", "Production Supervisor", "Sales Executive", "Sales Manager", "Senior Sales", "Technician"]
     };
+
+    function normalizeJobTitleName(rawTitle) {
+      const clean = toTitleCaseClean(rawTitle || "");
+      if (clean === "Operator") return "Production Operator";
+      if (clean === "Supervisor") return "Production Supervisor";
+      return clean;
+    }
+
+    // Atlas Marking Production Operators & Production Supervisors work 9am-1pm (0.5 day) on Saturday; all others 5 days Mon-Fri
+    function isAtlasProductionSaturdayStaff(emp) {
+      if (!emp) return false;
+      const co = normalizeCompanyFullUpper(emp.companyEntity);
+      const jt = normalizeJobTitleName(emp.jobTitle || emp.position || "");
+      return co === "ATLAS MARKING SDN BHD" && (jt === "Production Operator" || jt === "Production Supervisor");
+    }
+
+    // Built-in Malaysian National & Kuala Lumpur (WP) Public Holidays (Strictly Excluding Thaipusam)
+    const BUILTIN_KL_HOLIDAYS = {
+      "01-Jan-2025": "New Year's Day",
+      "29-Jan-2025": "Chinese New Year",
+      "30-Jan-2025": "Chinese New Year (Day 2)",
+      "01-Feb-2025": "Federal Territory Day (KL)",
+      "18-Mar-2025": "Nuzul Al-Quran",
+      "31-Mar-2025": "Hari Raya Aidilfitri",
+      "01-Apr-2025": "Hari Raya Aidilfitri (Day 2)",
+      "01-May-2025": "Labour Day",
+      "12-May-2025": "Wesak Day",
+      "02-Jun-2025": "Agong's Birthday",
+      "07-Jun-2025": "Hari Raya Haji",
+      "27-Jun-2025": "Awal Muharram",
+      "31-Aug-2025": "Merdeka Day",
+      "05-Sep-2025": "Maulidur Rasul",
+      "16-Sep-2025": "Malaysia Day",
+      "20-Oct-2025": "Deepavali",
+      "25-Dec-2025": "Christmas Day",
+
+      "01-Jan-2026": "New Year's Day",
+      "01-Feb-2026": "Federal Territory Day (KL)",
+      "02-Feb-2026": "Federal Territory Day Replacement",
+      "17-Feb-2026": "Chinese New Year",
+      "18-Feb-2026": "Chinese New Year (Day 2)",
+      "07-Mar-2026": "Nuzul Al-Quran",
+      "20-Mar-2026": "Hari Raya Aidilfitri",
+      "21-Mar-2026": "Hari Raya Aidilfitri (Day 2)",
+      "01-May-2026": "Labour Day",
+      "27-May-2026": "Hari Raya Haji",
+      "31-May-2026": "Wesak Day",
+      "01-Jun-2026": "Agong's Birthday & Wesak Replacement",
+      "16-Jun-2026": "Awal Muharram",
+      "25-Aug-2026": "Maulidur Rasul",
+      "31-Aug-2026": "Merdeka Day",
+      "16-Sep-2026": "Malaysia Day",
+      "08-Nov-2026": "Deepavali",
+      "09-Nov-2026": "Deepavali Replacement",
+      "25-Dec-2026": "Christmas Day",
+
+      "01-Jan-2027": "New Year's Day",
+      "01-Feb-2027": "Federal Territory Day (KL)",
+      "06-Feb-2027": "Chinese New Year",
+      "07-Feb-2027": "Chinese New Year (Day 2)",
+      "08-Feb-2027": "Chinese New Year Replacement",
+      "24-Feb-2027": "Nuzul Al-Quran",
+      "10-Mar-2027": "Hari Raya Aidilfitri",
+      "11-Mar-2027": "Hari Raya Aidilfitri (Day 2)",
+      "01-May-2027": "Labour Day",
+      "17-May-2027": "Hari Raya Haji",
+      "20-May-2027": "Wesak Day",
+      "06-Jun-2027": "Awal Muharram",
+      "07-Jun-2027": "Agong's Birthday",
+      "15-Aug-2027": "Maulidur Rasul",
+      "31-Aug-2027": "Merdeka Day",
+      "16-Sep-2027": "Malaysia Day",
+      "29-Oct-2027": "Deepavali",
+      "25-Dec-2027": "Christmas Day",
+
+      "01-Jan-2028": "New Year's Day",
+      "26-Jan-2028": "Chinese New Year",
+      "27-Jan-2028": "Chinese New Year (Day 2)",
+      "01-Feb-2028": "Federal Territory Day (KL)",
+      "13-Feb-2028": "Nuzul Al-Quran",
+      "27-Feb-2028": "Hari Raya Aidilfitri",
+      "28-Feb-2028": "Hari Raya Aidilfitri (Day 2)",
+      "01-May-2028": "Labour Day",
+      "05-May-2028": "Hari Raya Haji",
+      "09-May-2028": "Wesak Day",
+      "25-May-2028": "Awal Muharram",
+      "05-Jun-2028": "Agong's Birthday",
+      "03-Aug-2028": "Maulidur Rasul",
+      "31-Aug-2028": "Merdeka Day",
+      "16-Sep-2028": "Malaysia Day",
+      "17-Oct-2028": "Deepavali",
+      "25-Dec-2028": "Christmas Day"
+    };
+
+    let customPublicHolidays = {}; // { "dd-mmm-yyyy": { id, name } }
+    let removedBuiltinHolidays = new Set();
+
+    function getActiveHolidayName(dateStr) {
+      if (removedBuiltinHolidays.has(dateStr)) return "";
+      if (customPublicHolidays[dateStr]) return customPublicHolidays[dateStr].name;
+      if (BUILTIN_KL_HOLIDAYS[dateStr]) return BUILTIN_KL_HOLIDAYS[dateStr];
+      return "";
+    }
 
     const RELATIONSHIPS = [
       "Aunt", "Brother", "Child", "Cousin", "Father", "Friend", "Guardian",
@@ -2248,6 +2441,30 @@
       applyNationalityRules("editNationality", "editNricLabel", "editNric", "editPassportLabel", "editPassport", "editPhone", null, null);
     });
 
+    function applyGenderParentalLock(prefix, isOnboarding = false) {
+      const genderEl = document.getElementById(prefix === "new" ? "newEmpGender" : "editGender");
+      const matWrap = document.getElementById(prefix === "new" ? "newLeaveMaternityWrap" : "editLeaveMaternityWrap");
+      const patWrap = document.getElementById(prefix === "new" ? "newLeavePaternityWrap" : "editLeavePaternityWrap");
+      const matInp = document.getElementById(prefix === "new" ? "newLeaveMaternity" : "editLeaveMaternity");
+      const patInp = document.getElementById(prefix === "new" ? "newLeavePaternity" : "editLeavePaternity");
+      if (!genderEl || !matWrap || !patWrap) return;
+
+      if (genderEl.value === "Male") {
+        matWrap.classList.add("hidden");
+        patWrap.classList.remove("hidden");
+        matInp.value = "";
+        if (isOnboarding && !patInp.value.trim()) patInp.value = "7 Days";
+      } else {
+        patWrap.classList.add("hidden");
+        matWrap.classList.remove("hidden");
+        patInp.value = "";
+        if (isOnboarding && !matInp.value.trim()) matInp.value = "98 Days";
+      }
+    }
+
+    document.getElementById("newEmpGender").addEventListener("change", () => applyGenderParentalLock("new", true));
+    document.getElementById("editGender").addEventListener("change", () => applyGenderParentalLock("edit", false));
+
     document.getElementById("newEmpDob").addEventListener("change", () => {
       const age = calculateAgeFromDob(document.getElementById("newEmpDob").value);
       document.getElementById("newEmpAgeBadge").textContent = age !== null ? `Age: ${age} Yrs` : "Age: -";
@@ -2417,7 +2634,7 @@
             const age = calculateAgeFromDob(dobStr);
             document.getElementById("newEmpAgeBadge").textContent = age !== null ? `Age: ${age} Yrs` : "Age: -";
           }
-          if (gender) document.getElementById("newEmpGender").value = gender;
+          if (gender) { document.getElementById("newEmpGender").value = gender; applyGenderParentalLock("new", true); }
         }
         return;
       }
@@ -2432,7 +2649,7 @@
             const age = calculateAgeFromDob(dobStr);
             document.getElementById("editAgeBadge").textContent = age !== null ? `Age: ${age} Yrs` : "Age: -";
           }
-          if (gender) document.getElementById("editGender").value = gender;
+          if (gender) { document.getElementById("editGender").value = gender; applyGenderParentalLock("edit", false); }
         }
         return;
       }
@@ -2671,6 +2888,7 @@
         await loadEmployees();
         await loadLeaveRequests();
         await loadAnnouncements();
+        renderLeavePlannerGrid();
 
         const isAdmin = currentUserProfile.role === "hr_admin";
         const isExec = isAdmin || currentUserProfile.role === "managing_director";
@@ -2707,7 +2925,7 @@
             const data = snap.data();
             if (Array.isArray(data.offices) && data.offices.length) lookupData.offices = [...new Set(data.offices.map(toTitleCaseClean))];
             if (Array.isArray(data.departments) && data.departments.length) lookupData.departments = [...new Set(data.departments.map(toTitleCaseClean))];
-            if (Array.isArray(data.jobTitles) && data.jobTitles.length) lookupData.jobTitles = [...new Set(data.jobTitles.map(toTitleCaseClean))];
+            if (Array.isArray(data.jobTitles) && data.jobTitles.length) lookupData.jobTitles = [...new Set(data.jobTitles.map(normalizeJobTitleName))];
           }
         } catch (err) { /* fallback */ }
       }
@@ -2717,7 +2935,7 @@
     function renderLookupSelects() {
       const sortedOffices = [...new Set(lookupData.offices.map(toTitleCaseClean))].sort((a, b) => a.localeCompare(b));
       const sortedDepts = [...new Set(lookupData.departments.map(toTitleCaseClean))].sort((a, b) => a.localeCompare(b));
-      const sortedJobs = [...new Set(lookupData.jobTitles.map(toTitleCaseClean))].sort((a, b) => a.localeCompare(b));
+      const sortedJobs = [...new Set(lookupData.jobTitles.map(normalizeJobTitleName))].sort((a, b) => a.localeCompare(b));
 
       document.querySelectorAll(".office-select").forEach((sel) => {
         const prev = toTitleCaseClean(sel.value);
@@ -2791,7 +3009,11 @@
         if (e.office) { const cleanO = toTitleCaseClean(e.office); if (!lookupData.offices.includes(cleanO)) lookupData.offices.push(cleanO); }
         if (e.department) { const cleanD = toTitleCaseClean(e.department); if (!lookupData.departments.includes(cleanD)) lookupData.departments.push(cleanD); }
         const jt = e.jobTitle || e.position;
-        if (jt) { const cleanJ = toTitleCaseClean(jt); if (!lookupData.jobTitles.includes(cleanJ)) lookupData.jobTitles.push(cleanJ); }
+        if (jt) {
+          const cleanJ = normalizeJobTitleName(jt);
+          e.jobTitle = cleanJ;
+          if (!lookupData.jobTitles.includes(cleanJ)) lookupData.jobTitles.push(cleanJ);
+        }
       });
       renderLookupSelects();
 
@@ -3093,15 +3315,23 @@
       const probationEndDate = (status === "Intern" || status === "Probation") ? document.getElementById("newEmpProbationEnd").value.trim() : "";
 
       const getCleanLeaveVal = (id) => formatLeaveDaysDisplay(document.getElementById(id).value);
+      let bfRawNum = parseFloat(String(document.getElementById("newLeaveBroughtForward").value || "").replace(/[^0-9.]/g, "")) || 0;
+      if (bfRawNum > 5) {
+        showToast("Brought Forward (B/F) Annual Leave cannot exceed 5 Days.", true, "Maximum 5 Days B/F Limit");
+        btn.disabled = false;
+        btn.textContent = "Create Employee Account";
+        return;
+      }
+      const isMaleOnboard = gender === "Male";
       const leaveFields = {
         leaveAnnual: getCleanLeaveVal("newLeaveAnnual"),
+        leaveBroughtForward: bfRawNum > 0 ? formatLeaveDaysDisplay(bfRawNum) : "",
         leaveSick: getCleanLeaveVal("newLeaveSick"),
         leaveHospital: getCleanLeaveVal("newLeaveHospital"),
-        leaveEmergency: getCleanLeaveVal("newLeaveEmergency"),
         leaveCompassionate: getCleanLeaveVal("newLeaveCompassionate"),
         leaveMarriage: getCleanLeaveVal("newLeaveMarriage"),
-        leaveMaternity: getCleanLeaveVal("newLeaveMaternity"),
-        leavePaternity: getCleanLeaveVal("newLeavePaternity"),
+        leaveMaternity: isMaleOnboard ? "" : getCleanLeaveVal("newLeaveMaternity"),
+        leavePaternity: isMaleOnboard ? getCleanLeaveVal("newLeavePaternity") : "",
         leaveReplacement: getCleanLeaveVal("newLeaveReplacement"),
         leaveOther: getCleanLeaveVal("newLeaveOther")
       };
@@ -3134,6 +3364,12 @@
 
         document.getElementById("addEmployeeForm").reset();
         document.getElementById("newEmpNationality").value = "Malaysian";
+        document.getElementById("newEmpGender").value = "Female";
+        document.getElementById("newLeaveAnnual").value = "14 Days";
+        document.getElementById("newLeaveSick").value = "14 Days";
+        document.getElementById("newLeaveHospital").value = "60 Days";
+        document.getElementById("newLeaveMaternity").value = "98 Days";
+        applyGenderParentalLock("new", true);
         document.getElementById("newEmpAgeBadge").textContent = "Age: -";
         populateRelationshipDropdowns();
         applyNationalityRules("newEmpNationality", "newEmpNricLabel", "newEmpNric", "newEmpPassportLabel", "newEmpPassport", "newEmpPhone", "newEmpPhoneHint", "newEmpAddressHint");
@@ -3166,8 +3402,9 @@
       ec1Name: "editEc1Name", ec1Rel: "editEc1Rel", ec1Phone: "editEc1Phone",
       ec2Name: "editEc2Name", ec2Rel: "editEc2Rel", ec2Phone: "editEc2Phone",
       ec3Name: "editEc3Name", ec3Rel: "editEc3Rel", ec3Phone: "editEc3Phone",
-      leaveAnnual: "editLeaveAnnual", leaveSick: "editLeaveSick", leaveHospital: "editLeaveHospital",
-      leaveEmergency: "editLeaveEmergency", leaveCompassionate: "editLeaveCompassionate",
+      leaveAnnual: "editLeaveAnnual", leaveBroughtForward: "editLeaveBroughtForward",
+      leaveSick: "editLeaveSick", leaveHospital: "editLeaveHospital",
+      leaveCompassionate: "editLeaveCompassionate",
       leaveMarriage: "editLeaveMarriage", leaveMaternity: "editLeaveMaternity",
       leavePaternity: "editLeavePaternity", leaveReplacement: "editLeaveReplacement", leaveOther: "editLeaveOther"
     };
@@ -3242,11 +3479,16 @@
       document.getElementById("editAgeBadge").textContent = age !== null ? `Age: ${age} Yrs` : "Age: -";
 
       const bal = computeEmployeeLeaveBalances(emp);
+      const bfNote = bal.entBF > 0
+        ? (bal.bfExpired ? ` • B/F: Expired (01-Apr)` : ` • B/F: ${bal.remBF}/${bal.entBF}d (Exp 01-Apr)`)
+        : "";
       document.getElementById("modalLiveLeaveStats").textContent =
-        `Remaining: AL ${bal.remAL}d • MC ${bal.remMC}d • HL ${bal.remHL}d (Taken this year: AL ${bal.takenAL}d, MC ${bal.takenMC}d, EL ${bal.takenEL}d)`;
+        `Remaining: AL ${bal.remAL}d${bfNote} • MC ${bal.remMC}d • HL ${bal.remHL}d (Taken: AL ${bal.takenAL}d, MC ${bal.takenMC}d, EL ${bal.takenEL}d)`;
 
+      applyGenderParentalLock("edit", false);
       applyNationalityRules("editNationality", "editNricLabel", "editNric", "editPassportLabel", "editPassport", "editPhone", null, null);
       document.getElementById("saveProfileEditBtn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("openDeleteEmpModalBtn").classList.toggle("hidden", !(isAdmin && uid !== currentUserUid));
 
       const vaultSection = document.getElementById("hrVaultSection");
       if (isAdmin) {
@@ -3348,6 +3590,17 @@
       if (!joinDateVal) { showModalInlineError("Join Date is mandatory."); return; }
       if (!ec1NameVal || !ec1PhoneVal) { showModalInlineError("Emergency Contact 1 Name and Phone Number are mandatory."); return; }
 
+      const editBfNum = parseFloat(String(document.getElementById("editLeaveBroughtForward").value || "").replace(/[^0-9.]/g, "")) || 0;
+      if (editBfNum > 5) {
+        showModalInlineError("Brought Forward (B/F) Annual Leave cannot exceed 5 Days.");
+        return;
+      }
+      if (document.getElementById("editGender").value === "Male") {
+        document.getElementById("editLeaveMaternity").value = "";
+      } else {
+        document.getElementById("editLeavePaternity").value = "";
+      }
+
       const saveBtn = document.getElementById("saveProfileEditBtn");
       saveBtn.disabled = true;
       saveBtn.textContent = "Saving...";
@@ -3414,6 +3667,97 @@
       } finally {
         saveBtn.disabled = false;
         saveBtn.textContent = "Save Changes";
+      }
+    });
+
+    // ==================== REMOVE EMPLOYEE (HR ADMIN ONLY — MANDATORY REASON & IMMUTABLE AUDIT LOG) ====================
+    const deleteEmpModal = document.getElementById("deleteEmpModal");
+    document.getElementById("openDeleteEmpModalBtn").addEventListener("click", () => {
+      if (!selectedEmpUid || selectedEmpUid === currentUserUid) return;
+      const emp = allEmployees.find((e) => e.uid === selectedEmpUid);
+      if (!emp) return;
+      document.getElementById("deleteTargetEmpSummary").textContent = `${emp.fullName} (${emp.empId})`;
+      document.getElementById("deleteExpectedIdLabel").textContent = emp.empId || "-";
+      document.getElementById("deleteConfirmEmpIdInput").value = "";
+      document.getElementById("deleteConfirmReasonInput").value = "";
+      document.getElementById("deleteEmpErrorMsg").classList.add("hidden");
+      deleteEmpModal.classList.remove("hidden");
+    });
+
+    document.getElementById("cancelDeleteEmpBtn").addEventListener("click", () => {
+      deleteEmpModal.classList.add("hidden");
+    });
+
+    document.getElementById("confirmDeleteEmpBtn").addEventListener("click", async () => {
+      if (!selectedEmpUid || selectedEmpUid === currentUserUid) return;
+      const emp = allEmployees.find((e) => e.uid === selectedEmpUid);
+      if (!emp) return;
+
+      const typedId = document.getElementById("deleteConfirmEmpIdInput").value.trim().toUpperCase();
+      const reason = document.getElementById("deleteConfirmReasonInput").value.trim();
+      const errBox = document.getElementById("deleteEmpErrorMsg");
+
+      if (typedId !== (emp.empId || "").toUpperCase()) {
+        errBox.textContent = `Login ID mismatch. Please type "${emp.empId}" exactly to confirm removal.`;
+        errBox.classList.remove("hidden");
+        return;
+      }
+      if (reason.length < 4) {
+        errBox.textContent = "Mandatory Reason is required (please state why this employee record is being removed).";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      const delBtn = document.getElementById("confirmDeleteEmpBtn");
+      delBtn.disabled = true;
+      delBtn.textContent = "Removing...";
+
+      try {
+        // 1. Write immutable HR deletion audit log
+        await addDoc(collection(db, "announcements"), {
+          kind: "deletion_audit",
+          empId: emp.empId || "-",
+          fullName: emp.fullName || "-",
+          companyEntity: emp.companyEntity || "-",
+          reason,
+          deletedBy: currentUserProfile.fullName,
+          deletedAt: formatNowTimestamp(),
+          createdAt: serverTimestamp()
+        });
+
+        // 2. Clean up vault subcollection, logs subcollection, leaves, and KPI docs
+        try { await deleteDoc(doc(db, "employees", selectedEmpUid, "vault", "compensation")); } catch (_) {}
+        try {
+          const logsSnap = await getDocs(collection(db, "employees", selectedEmpUid, "logs"));
+          for (const d of logsSnap.docs) await deleteDoc(d.ref);
+        } catch (_) {}
+        try {
+          const empLeaves = allLeaveRequests.filter((l) => l.employeeUid === selectedEmpUid);
+          for (const l of empLeaves) await deleteDoc(doc(db, "leaves", l.id));
+        } catch (_) {}
+        try {
+          const kpiSnap = await getDocs(query(collection(db, "kpis"), where("employeeUid", "==", selectedEmpUid)));
+          for (const d of kpiSnap.docs) await deleteDoc(d.ref);
+        } catch (_) {}
+
+        // 3. Delete main employee profile document
+        await deleteDoc(doc(db, "employees", selectedEmpUid));
+
+        deleteEmpModal.classList.add("hidden");
+        empModal.classList.add("hidden");
+        selectedEmpUid = null;
+
+        await loadEmployees();
+        await loadLeaveRequests();
+        await loadAnnouncements();
+        renderDashboard();
+        showToast(`${emp.fullName} (${emp.empId}) has been removed and logged in the HR Deletion Audit Log.`);
+      } catch (err) {
+        errBox.textContent = `Removal failed (${err.code}): ${err.message}`;
+        errBox.classList.remove("hidden");
+      } finally {
+        delBtn.disabled = false;
+        delBtn.textContent = "Permanently Remove";
       }
     });
 
@@ -3730,7 +4074,113 @@
       showToast("Device allowance added.");
     });
 
-    // ==================== LEAVE APPLICATION, EL 2nd+ CRIMSON ALERT & ZERO-SCROLL PLANNER GRID ====================
+    // ==================== LEAVE APPLICATION, WORK-WEEK / KL HOLIDAY ENGINE, B/F Q1 COUNTDOWN & PLANNER GRID ====================
+    function calculateLeaveBreakdown(emp, leaveType, session, startObj, endObj) {
+      const datesList = [];
+      const dayWeights = {};
+      const skippedHolidays = [];
+      let totalDays = 0;
+
+      const isConsecutiveCalendar = (leaveType === "PAT-L" || leaveType === "MAT-L");
+      const isSatHalfStaff = isAtlasProductionSaturdayStaff(emp);
+      const cur = new Date(startObj.getFullYear(), startObj.getMonth(), startObj.getDate());
+
+      while (cur <= endObj) {
+        const dStr = formatDateObj(cur);
+        const dow = cur.getDay();
+
+        if (isConsecutiveCalendar) {
+          // Maternity (98d) & Paternity (7d) run in consecutive calendar days including weekends & Public Holidays
+          datesList.push(dStr);
+          dayWeights[dStr] = 1.0;
+          totalDays += 1.0;
+        } else {
+          const holName = getActiveHolidayName(dStr);
+          if (holName) {
+            if (!skippedHolidays.includes(`${dStr} (${holName})`)) skippedHolidays.push(`${dStr} (${holName})`);
+          } else if (dow === 0) {
+            // Sunday: Rest Day (0 deducted)
+          } else if (dow === 6) {
+            // Saturday: 0.5 day for Atlas Marking Production Operator / Production Supervisor; 0 for 5-day staff
+            if (isSatHalfStaff) {
+              datesList.push(dStr);
+              dayWeights[dStr] = 0.5;
+              totalDays += 0.5;
+            }
+          } else {
+            // Monday - Friday
+            const w = session === "FULL" ? 1.0 : 0.5;
+            datesList.push(dStr);
+            dayWeights[dStr] = w;
+            totalDays += w;
+          }
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+
+      return { datesList, dayWeights, totalDays: Number(totalDays.toFixed(1)), skippedHolidays };
+    }
+
+    function syncGenderLeaveTypeOptions() {
+      const targetUid = document.getElementById("leaveApplicantSelect").value || currentUserUid;
+      const emp = allEmployees.find((e) => e.uid === targetUid) || currentUserProfile;
+      const typeSel = document.getElementById("leaveTypeSelect");
+      if (!emp || !typeSel) return;
+
+      const isMale = emp.gender === "Male";
+      Array.from(typeSel.options).forEach((opt) => {
+        if (opt.value === "MAT-L") opt.hidden = isMale;
+        if (opt.value === "PAT-L") opt.hidden = !isMale;
+      });
+      if ((isMale && typeSel.value === "MAT-L") || (!isMale && typeSel.value === "PAT-L")) {
+        typeSel.value = "AL";
+      }
+    }
+
+    function updateLeaveCalcPreview() {
+      const badge = document.getElementById("leaveCalcPreviewBadge");
+      if (!badge) return;
+      const targetUid = document.getElementById("leaveApplicantSelect").value || currentUserUid;
+      const emp = allEmployees.find((e) => e.uid === targetUid) || currentUserProfile;
+      const leaveType = document.getElementById("leaveTypeSelect").value;
+      const session = document.getElementById("leaveSessionSelect").value;
+      const startObj = parseAnyDate(document.getElementById("leaveStartDate").value);
+      const endObj = parseAnyDate(document.getElementById("leaveEndDate").value);
+
+      if (!startObj || !endObj || endObj < startObj) {
+        badge.textContent = "Deducted: -";
+        return;
+      }
+      const res = calculateLeaveBreakdown(emp, leaveType, session, startObj, endObj);
+      badge.textContent = `Deducted: ${res.totalDays} Day(s)`;
+    }
+
+    document.getElementById("leaveTypeSelect").addEventListener("change", () => {
+      const lt = document.getElementById("leaveTypeSelect").value;
+      const sessEl = document.getElementById("leaveSessionSelect");
+      if (lt === "PAT-L" || lt === "MAT-L") {
+        sessEl.value = "FULL";
+        const startObj = parseAnyDate(document.getElementById("leaveStartDate").value);
+        if (startObj) {
+          const span = lt === "PAT-L" ? 6 : 97; // 7 consecutive days or 98 consecutive days
+          document.getElementById("leaveEndDate").value = formatDateObj(new Date(startObj.getFullYear(), startObj.getMonth(), startObj.getDate() + span));
+        }
+      }
+      updateLeaveCalcPreview();
+    });
+
+    document.getElementById("leaveStartDate").addEventListener("change", () => {
+      const lt = document.getElementById("leaveTypeSelect").value;
+      const startObj = parseAnyDate(document.getElementById("leaveStartDate").value);
+      if (startObj && (lt === "PAT-L" || lt === "MAT-L")) {
+        const span = lt === "PAT-L" ? 6 : 97;
+        document.getElementById("leaveEndDate").value = formatDateObj(new Date(startObj.getFullYear(), startObj.getMonth(), startObj.getDate() + span));
+      }
+      updateLeaveCalcPreview();
+    });
+    document.getElementById("leaveEndDate").addEventListener("change", updateLeaveCalcPreview);
+    document.getElementById("leaveSessionSelect").addEventListener("change", updateLeaveCalcPreview);
+
     function populateLeaveApplicantSelector(list) {
       const sel = document.getElementById("leaveApplicantSelect");
       const wrapper = document.getElementById("leaveApplicantWrapper");
@@ -3740,35 +4190,99 @@
       sel.innerHTML = list.map((e) =>
         `<option value="${e.uid}" ${e.uid === currentUserUid ? "selected" : ""}>${e.empId} - ${e.fullName}</option>`
       ).join("");
+      syncGenderLeaveTypeOptions();
       updateMyLeaveBalanceBanner();
+      updateLeaveCalcPreview();
     }
 
-    document.getElementById("leaveApplicantSelect").addEventListener("change", updateMyLeaveBalanceBanner);
+    document.getElementById("leaveApplicantSelect").addEventListener("change", () => {
+      syncGenderLeaveTypeOptions();
+      updateMyLeaveBalanceBanner();
+      updateLeaveCalcPreview();
+    });
 
     function computeEmployeeLeaveBalances(emp) {
       const parseDays = (v) => parseFloat(String(v || "").replace(/[^0-9.]/g, "")) || 0;
       const entAL = parseDays(emp.leaveAnnual);
+      const entBF = Math.min(5, parseDays(emp.leaveBroughtForward)); // Max 5 days B/F
       const entMC = parseDays(emp.leaveSick);
       const entHL = parseDays(emp.leaveHospital);
 
-      const curYear = String(new Date().getFullYear());
+      const now = new Date();
+      const curYearNum = now.getFullYear();
+      const curYear = String(curYearNum);
+      const apr1Cutoff = new Date(curYearNum, 3, 1); // 01-Apr
+      const isPastQ1 = now >= apr1Cutoff;
+
       const empLeaves = allLeaveRequests.filter((l) => l.employeeUid === emp.uid && l.status === "Approved" && (l.year === curYear));
 
-      let takenAL = 0, takenMC = 0, takenHL = 0, takenEL = 0;
+      let q1AlElDays = 0, postQ1AlElDays = 0, takenMC = 0, takenHL = 0, takenEL = 0;
       empLeaves.forEach((l) => {
         const d = Number(l.daysCount) || 0;
-        if (l.leaveType === "AL") takenAL += d;
-        else if (l.leaveType === "EL") { takenEL += d; takenAL += d; }
-        else if (l.leaveType === "MC") takenMC += d;
-        else if (l.leaveType === "HL") takenHL += d;
+        const mNum = parseInt((l.startDateIso || `${curYear}-06`).slice(5, 7), 10);
+        if (l.leaveType === "AL" || l.leaveType === "EL") {
+          if (l.leaveType === "EL") takenEL += d;
+          if (mNum <= 3) q1AlElDays += d;
+          else postQ1AlElDays += d;
+        } else if (l.leaveType === "MC") {
+          takenMC += d;
+        } else if (l.leaveType === "HL") {
+          takenHL += d;
+        }
       });
 
+      // FIFO deduction in Q1: Q1 AL/EL clears Brought Forward (B/F) first, overflow deducts from current-year AL
+      const usedFromBF = Math.min(entBF, q1AlElDays);
+      const overflowFromQ1 = Math.max(0, q1AlElDays - entBF);
+      const takenAL = Number((overflowFromQ1 + postQ1AlElDays).toFixed(1));
+      const rawRemBF = Number(Math.max(0, entBF - usedFromBF).toFixed(1));
+      const bfExpired = isPastQ1 && rawRemBF > 0;
+      const remBF = isPastQ1 ? 0 : rawRemBF;
+      const remAL = Number(Math.max(0, entAL - takenAL).toFixed(1));
+
       return {
-        entAL, takenAL, remAL: Math.max(0, entAL - takenAL),
-        entMC, takenMC, remMC: Math.max(0, entMC - takenMC),
-        entHL, takenHL, remHL: Math.max(0, entHL - takenHL),
+        entAL, takenAL, remAL,
+        entBF, usedFromBF, remBF, bfExpired,
+        entMC, takenMC, remMC: Number(Math.max(0, entMC - takenMC).toFixed(1)),
+        entHL, takenHL, remHL: Number(Math.max(0, entHL - takenHL).toFixed(1)),
         takenEL
       };
+    }
+
+    function updatePersonalBfBanner() {
+      const banner = document.getElementById("personalBfAlertBanner");
+      const badge = document.getElementById("personalBfAlertBadge");
+      const textEl = document.getElementById("personalBfAlertText");
+      if (!banner || !currentUserProfile) return;
+
+      const me = allEmployees.find((e) => e.uid === currentUserUid) || currentUserProfile;
+      const b = computeEmployeeLeaveBalances(me);
+
+      // Automatically turn off banner once B/F balance is cleared to 0 or after 01-Apr
+      if (b.remBF <= 0) {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      const apr1 = new Date(now.getFullYear(), 3, 1);
+      const daysLeft = Math.ceil((apr1 - now) / (1000 * 60 * 60 * 24));
+
+      banner.classList.remove("hidden");
+      if (daysLeft <= 30) {
+        banner.className = "bg-rose-50 border-2 border-rose-500 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-xs";
+        badge.className = "px-2 py-0.5 rounded-lg bg-rose-600 text-white text-[11px] font-black uppercase tracking-wider";
+        badge.textContent = `B/F Countdown: ${daysLeft}d Left`;
+        textEl.className = "text-xs font-bold text-rose-950";
+        textEl.textContent = `Urgent Reminder: Only ${daysLeft} day(s) remaining before 01-Apr to clear your ${b.remBF} Brought Forward (B/F) leave day(s), or they will be voided.`;
+      } else {
+        banner.className = "bg-[#F1C436]/30 border-2 border-[#D9AC20] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-xs";
+        badge.className = "px-2 py-0.5 rounded-lg bg-[#D9AC20] text-slate-950 text-[11px] font-black uppercase tracking-wider";
+        badge.textContent = "B/F Leave Reminder";
+        textEl.className = "text-xs font-bold text-slate-900";
+        textEl.textContent = `Reminder: You have ${b.remBF} Brought Forward (B/F) leave day(s) to clear within Q1 (before 01-Apr, or unused balance will be voided).`;
+      }
     }
 
     function updateMyLeaveBalanceBanner() {
@@ -3776,7 +4290,13 @@
       const emp = allEmployees.find((e) => e.uid === targetUid) || currentUserProfile;
       if (!emp) return;
       const b = computeEmployeeLeaveBalances(emp);
+      const bfChip = b.entBF > 0
+        ? (b.bfExpired
+          ? `<span class="px-2.5 py-1 rounded-xl bg-rose-100 border border-rose-300 text-rose-800">B/F Leave: Expired (01-Apr)</span>`
+          : `<span class="px-2.5 py-1 rounded-xl bg-[#F1C436]/40 border border-[#D9AC20] text-slate-950">B/F Leave: ${b.remBF} / ${b.entBF} Days Left (Clear &lt;01-Apr)</span>`)
+        : "";
       document.getElementById("myLeaveBalanceSummary").innerHTML = `
+        ${bfChip}
         <span class="px-2.5 py-1 rounded-xl bg-[#5C88CD]/15 border border-[#5C88CD]/40 text-[#2E5899]">Annual Leave: ${b.remAL} / ${b.entAL} Days Left</span>
         <span class="px-2.5 py-1 rounded-xl bg-[#F1C436]/30 border border-[#D9AC20] text-slate-900">Sick (MC): ${b.remMC} / ${b.entMC} Days Left</span>
         <span class="px-2.5 py-1 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900">Hospitalisation: ${b.remHL} / ${b.entHL} Days Left</span>
@@ -3822,6 +4342,7 @@
       badge.textContent = pendingCount;
       badge.classList.toggle("hidden", pendingCount === 0);
 
+      updatePersonalBfBanner();
       updateMyLeaveBalanceBanner();
       renderLeaveRequestsTable(visibleReqs);
       renderLeavePlannerGrid();
@@ -3841,24 +4362,45 @@
       const endObj = parseAnyDate(endStr);
       if (!startObj || !endObj || endObj < startObj) { showToast("Please select valid Start and End Dates.", true); return; }
 
+      if (leaveType === "MAT-L" && emp.gender === "Male") {
+        showToast("Maternity Leave applies to female employees only.", true);
+        return;
+      }
+      if (leaveType === "PAT-L" && emp.gender !== "Male") {
+        showToast("Paternity Leave applies to male employees only.", true);
+        return;
+      }
+
       if (leaveType === "EL" && (reason.length < 8 || reason.toLowerCase() === "personal matters" || reason.toLowerCase() === "personal")) {
         showToast("For Emergency Leave (EL), please state a specific reason (e.g. Bringing parents to hospital checkup).", true);
         return;
       }
 
-      const datesList = [];
-      const cur = new Date(startObj.getFullYear(), startObj.getMonth(), startObj.getDate());
-      while (cur <= endObj) {
-        datesList.push(formatDateObj(cur));
-        cur.setDate(cur.getDate() + 1);
+      const breakdown = calculateLeaveBreakdown(emp, leaveType, session, startObj, endObj);
+      const { datesList, dayWeights, totalDays: daysCount, skippedHolidays } = breakdown;
+
+      if (daysCount <= 0) {
+        showToast("Selected date range falls entirely on rest days or Kuala Lumpur Public Holidays (0 working days to deduct).", true, "No Working Days Selected");
+        return;
       }
-      const daysCount = session === "FULL" ? datesList.length : datesList.length * 0.5;
+
+      if (leaveType === "PAT-L" && daysCount !== 7) {
+        showToast(`Paternity Leave under Malaysian Employment Act must be applied as 7 consecutive calendar days (currently ${daysCount} day(s)).`, true, "7 Consecutive Days Required");
+        return;
+      }
 
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const advanceDays = Math.ceil((startObj - today) / (1000 * 60 * 60 * 24));
       const complianceNotes = [];
       if (leaveType === "AL" && advanceDays < 5) complianceNotes.push(`Short Notice AL (${advanceDays}d advance; <5d policy)`);
+      if (skippedHolidays.length > 0) complianceNotes.push(`Skipped KL Holiday: ${skippedHolidays.join(", ")}`);
+      if (isAtlasProductionSaturdayStaff(emp) && Object.values(dayWeights).includes(0.5)) {
+        complianceNotes.push("Includes ATLAS Sat 9am–1pm (0.5d)");
+      }
+      if (leaveType === "PAT-L" || leaveType === "MAT-L") {
+        complianceNotes.push("Consecutive calendar days (incl. weekends & PH)");
+      }
 
       const canAutoApprove = isSupervisorOrAbove();
       const initialStatus = canAutoApprove ? "Approved" : "Pending";
@@ -3881,6 +4423,7 @@
           startDateIso: startIso,
           year: String(startObj.getFullYear()),
           datesList,
+          dayWeights,
           daysCount,
           reason,
           complianceNotes: complianceNotes.join(" • "),
@@ -3890,8 +4433,9 @@
         });
 
         document.getElementById("applyLeaveForm").reset();
+        updateLeaveCalcPreview();
         showToast(initialStatus === "Approved"
-          ? `Leave approved & added to planner (${daysCount} day(s)).`
+          ? `Leave approved & added to planner (${daysCount} day(s) deducted).`
           : `Leave application submitted (${daysCount} day(s)) for Manager approval.`);
         await loadLeaveRequests();
         if (isSupervisorOrAbove()) renderDashboard();
@@ -3974,21 +4518,26 @@
       const tbody = document.getElementById("leavePlannerGridBody");
 
       let headHtml = `<tr>
-        <th class="py-2 px-1 font-bold w-[52px] truncate">Office</th>
-        <th class="py-2 px-1 font-bold w-[72px] truncate">Dept</th>
-        <th class="py-2 px-1 font-bold w-[62px] truncate">Company</th>
-        <th class="py-2 px-1 font-bold w-[84px] truncate">Name</th>`;
+        <th class="py-2 px-1.5 font-bold w-[54px] truncate">Office</th>
+        <th class="py-2 px-1.5 font-bold w-[74px] truncate">Dept</th>
+        <th class="py-2 px-1.5 font-bold w-[64px] truncate">Company</th>
+        <th class="py-2 px-1.5 font-bold w-[86px] sticky left-0 z-10 bg-[#EFECE6] shadow-[2px_0_4px_-2px_rgba(0,0,0,0.12)] truncate">Name</th>`;
 
       for (let d = 1; d <= daysInMonth; d++) {
         const dt = new Date(year, monthIdx, d);
+        const dateStr = formatDateObj(dt);
         const dow = dt.getDay();
         const isWeekend = dow === 0 || dow === 6;
-        headHtml += `<th class="py-1.5 px-0 text-center font-bold border-l border-slate-200/80 ${isWeekend ? "bg-[#DDD4C4]/70 text-slate-900" : ""}">
+        const holName = getActiveHolidayName(dateStr);
+        const thBg = holName
+          ? "bg-amber-200/80 text-amber-950"
+          : (isWeekend ? "bg-[#DDD4C4]/70 text-slate-900" : "");
+        headHtml += `<th class="py-1.5 px-0 text-center font-bold border-l border-slate-200/80 ${thBg}" title="${holName ? `KL Public Holiday: ${holName}` : dateStr}">
           <span class="block leading-tight text-[9px]">${String(d).padStart(2, "0")}</span>
-          <span class="block leading-tight text-[8px] font-normal text-slate-600">${DAYS_SHORT[dow].slice(0, 2)}</span>
+          <span class="block leading-tight text-[8px] font-normal ${holName ? "font-extrabold text-amber-900" : "text-slate-600"}">${holName ? "PH" : DAYS_SHORT[dow].slice(0, 2)}</span>
         </th>`;
       }
-      headHtml += `<th class="py-2 px-1 text-center font-extrabold text-[#2E5899] w-[36px] border-l border-slate-300">Tot</th></tr>`;
+      headHtml += `<th class="py-2 px-1 text-center font-extrabold text-[#2E5899] w-[38px] border-l border-slate-300">Tot</th></tr>`;
       thead.innerHTML = headHtml;
 
       const filteredStaff = allEmployees.filter((e) => {
@@ -4013,44 +4562,164 @@
         const coShort = getCompanyFirstWordCaps(emp.companyEntity);
         const deptShort = toTitleCaseClean(emp.department || "-");
         const offShort = toTitleCaseClean(emp.office || "-");
+        const isSatHalf = isAtlasProductionSaturdayStaff(emp);
 
         for (let d = 1; d <= daysInMonth; d++) {
           const dt = new Date(year, monthIdx, d);
           const dateStr = formatDateObj(dt);
-          const isWeekend = dt.getDay() === 0 || dt.getDay() === 6;
+          const dow = dt.getDay();
+          const isWeekend = dow === 0 || dow === 6;
+          const holName = getActiveHolidayName(dateStr);
           const match = empLeaves.find((l) => Array.isArray(l.datesList) && l.datesList.includes(dateStr));
 
+          const cellBg = holName
+            ? "bg-amber-100/70"
+            : (isWeekend ? "bg-[#EFECE6]/50" : "");
+
           if (match) {
-            monthTotal += match.session === "FULL" ? 1 : 0.5;
-            const code = match.session === "FULL" ? match.leaveType : `${match.leaveType}½`;
+            const w = (match.dayWeights && typeof match.dayWeights[dateStr] === "number")
+              ? match.dayWeights[dateStr]
+              : ((dow === 6 && isSatHalf) ? 0.5 : (match.session === "FULL" ? 1 : 0.5));
+            monthTotal += w;
+            const code = w === 0.5 && match.session === "FULL" ? `${match.leaveType}½` : (match.session === "FULL" ? match.leaveType : `${match.leaveType}½`);
             let cellStyle = "bg-[#5C88CD]/25 text-[#1E3A8A]";
             if (match.leaveType === "MC" || match.leaveType === "HL") cellStyle = "bg-[#F1C436]/50 text-slate-950";
             if (match.leaveType === "EL") {
               cellStyle = match.isSecondPlusEl ? "bg-rose-600 text-white font-black" : "bg-rose-100 text-rose-900";
             }
             const hoverTitle = (canSeePrivate || emp.uid === currentUserUid)
-              ? `${match.leaveType} (${match.session}): ${match.reason}`
-              : `${match.leaveType} (${match.session})`;
-            rowCells += `<td class="p-0.5 text-center border-l border-slate-200/70 ${isWeekend ? "bg-[#EFECE6]/50" : ""}">
-              <span class="block w-full py-0.5 rounded-[3px] text-[8px] font-extrabold leading-none truncate ${cellStyle}" title="${hoverTitle}">${code}</span>
+              ? `${match.leaveType} (${w}d): ${match.reason}`
+              : `${match.leaveType} (${w}d)`;
+            rowCells += `<td class="p-0.5 text-center border-l border-slate-200/70 ${cellBg}">
+              <span class="block w-full py-0.5 rounded-[3px] text-[8.5px] font-extrabold leading-none ${cellStyle}" title="${hoverTitle}">${code}</span>
+            </td>`;
+          } else if (holName) {
+            rowCells += `<td class="p-0.5 text-center border-l border-slate-200/70 ${cellBg}" title="KL Public Holiday: ${holName}">
+              <span class="block w-full py-0.5 rounded-[3px] text-[8px] font-bold leading-none text-amber-800">PH</span>
             </td>`;
           } else {
-            rowCells += `<td class="p-0.5 text-center border-l border-slate-200/70 ${isWeekend ? "bg-[#EFECE6]/50" : ""}"></td>`;
+            rowCells += `<td class="p-0.5 text-center border-l border-slate-200/70 ${cellBg}"></td>`;
           }
         }
 
         return `
           <tr class="hover:bg-[#EFECE6]/40">
-            <td class="py-1.5 px-1 font-semibold text-slate-700 truncate" title="${offShort}">${offShort}</td>
-            <td class="py-1.5 px-1 text-slate-700 truncate" title="${deptShort}">${deptShort}</td>
-            <td class="py-1.5 px-1 font-bold text-slate-800 truncate" title="${normalizeCompanyFullUpper(emp.companyEntity)}">${coShort}</td>
-            <td class="py-1.5 px-1 font-extrabold text-slate-900 truncate" title="${prefName}">${prefName}</td>
+            <td class="py-1.5 px-1.5 font-semibold text-slate-700 truncate" title="${offShort}">${offShort}</td>
+            <td class="py-1.5 px-1.5 text-slate-700 truncate" title="${deptShort}">${deptShort}</td>
+            <td class="py-1.5 px-1.5 font-bold text-slate-800 truncate" title="${normalizeCompanyFullUpper(emp.companyEntity)}">${coShort}</td>
+            <td class="py-1.5 px-1.5 font-extrabold text-slate-900 sticky left-0 z-10 bg-white shadow-[2px_0_4px_-2px_rgba(0,0,0,0.12)] truncate" title="${prefName}">${prefName}</td>
             ${rowCells}
             <td class="py-1.5 px-1 text-center font-black text-[#2E5899] border-l border-slate-300">${monthTotal > 0 ? monthTotal.toFixed(1) : "-"}</td>
           </tr>
         `;
       }).join("");
     }
+
+    // ==================== KL PUBLIC HOLIDAYS MODAL & CUSTOM HOLIDAY SYNC ====================
+    const holidayModal = document.getElementById("holidayModal");
+    document.getElementById("openHolidayModalBtn").addEventListener("click", () => {
+      renderHolidayModalList();
+      holidayModal.classList.remove("hidden");
+    });
+    document.getElementById("closeHolidayModalBtn").addEventListener("click", () => {
+      holidayModal.classList.add("hidden");
+    });
+
+    function renderHolidayModalList() {
+      const yr = document.getElementById("plannerYearSelect").value;
+      document.getElementById("holidayModalYearLabel").textContent = yr;
+      const isAdmin = currentUserProfile?.role === "hr_admin";
+      document.getElementById("hrAddHolidayForm").classList.toggle("hidden", !isAdmin);
+
+      const merged = {};
+      Object.entries(BUILTIN_KL_HOLIDAYS).forEach(([dStr, name]) => {
+        if (dStr.endsWith(`-${yr}`) && !removedBuiltinHolidays.has(dStr)) {
+          merged[dStr] = { name, isCustom: false, id: null };
+        }
+      });
+      Object.entries(customPublicHolidays).forEach(([dStr, obj]) => {
+        if (dStr.endsWith(`-${yr}`)) {
+          merged[dStr] = { name: obj.name, isCustom: true, id: obj.id };
+        }
+      });
+
+      const entries = Object.entries(merged).sort((a, b) => {
+        const da = parseAnyDate(a[0]) || new Date(0);
+        const dbDate = parseAnyDate(b[0]) || new Date(0);
+        return da - dbDate;
+      });
+
+      const listEl = document.getElementById("holidayModalList");
+      if (entries.length === 0) {
+        listEl.innerHTML = `<p class="py-4 text-center text-slate-500">No public holidays configured for ${yr}.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = entries.map(([dStr, info]) => `
+        <div class="py-2 flex items-center justify-between gap-2">
+          <div>
+            <strong class="text-slate-900">${dStr}</strong> &mdash;
+            <span class="text-slate-700 font-semibold">${info.name}</span>
+            ${info.isCustom ? `<span class="ml-1.5 px-1.5 py-0.2 rounded bg-[#5C88CD]/15 text-[#2E5899] text-[10px] font-bold">Custom</span>` : ""}
+          </div>
+          ${isAdmin ? `<button type="button" data-date="${dStr}" data-id="${info.id || ""}" class="del-hol-btn text-rose-600 font-bold hover:underline">Remove</button>` : ""}
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll(".del-hol-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const dStr = btn.dataset.date;
+          const docId = btn.dataset.id;
+          try {
+            if (docId) {
+              await deleteDoc(doc(db, "announcements", docId));
+            } else {
+              await addDoc(collection(db, "announcements"), {
+                kind: "public_holiday_removed",
+                dateStr: dStr,
+                createdAt: serverTimestamp()
+              });
+            }
+            await loadAnnouncements();
+            renderHolidayModalList();
+            renderLeavePlannerGrid();
+            showToast(`Removed holiday on ${dStr}.`);
+          } catch (err) {
+            showToast(`Error removing holiday: ${err.message}`, true);
+          }
+        });
+      });
+    }
+
+    document.getElementById("saveCustomHolidayBtn").addEventListener("click", async () => {
+      const dateStr = document.getElementById("newHolidayDateInput").value.trim();
+      const name = document.getElementById("newHolidayNameInput").value.trim();
+      if (!dateStr || !name) {
+        showToast("Please select a Date and enter the Holiday Name.", true);
+        return;
+      }
+      if (name.toLowerCase().includes("thaipusam")) {
+        showToast("Thaipusam is excluded per company policy.", true, "Excluded Holiday");
+        return;
+      }
+      try {
+        await addDoc(collection(db, "announcements"), {
+          kind: "public_holiday",
+          dateStr,
+          name,
+          postedBy: currentUserProfile.fullName,
+          createdAt: serverTimestamp()
+        });
+        document.getElementById("newHolidayDateInput").value = "";
+        document.getElementById("newHolidayNameInput").value = "";
+        await loadAnnouncements();
+        renderHolidayModalList();
+        renderLeavePlannerGrid();
+        showToast(`Added ${name} (${dateStr}) to Kuala Lumpur Public Holidays.`);
+      } catch (err) {
+        showToast(`Error saving holiday: ${err.message}`, true);
+      }
+    });
 
     // ==================== EXECUTIVE HR DASHBOARD & ANNOUNCEMENTS ====================
     document.getElementById("dashCompanyFilter").addEventListener("change", renderDashboard);
@@ -4090,16 +4759,42 @@
       const empListEl = document.getElementById("employeeNoticeList");
       const recCard = document.getElementById("dashRecoveryQueueCard");
       const recList = document.getElementById("dashRecoveryList");
+      const delCard = document.getElementById("dashDeletionAuditCard");
+      const delList = document.getElementById("dashDeletionAuditList");
+
+      customPublicHolidays = {};
+      removedBuiltinHolidays = new Set();
 
       try {
         const snap = await getDocs(query(collection(db, "announcements"), orderBy("createdAt", "desc")));
         const notices = [];
         const recoveries = [];
+        const deletions = [];
         snap.forEach((d) => {
           const item = { id: d.id, ...d.data() };
           if (item.kind === "recovery_request" && item.status === "Open") recoveries.push(item);
+          else if (item.kind === "deletion_audit") deletions.push(item);
+          else if (item.kind === "public_holiday" && item.dateStr) customPublicHolidays[item.dateStr] = { id: d.id, name: item.name };
+          else if (item.kind === "public_holiday_removed" && item.dateStr) removedBuiltinHolidays.add(item.dateStr);
           else if (!item.kind || item.kind === "announcement") notices.push(item);
         });
+
+        if (currentUserProfile.role === "hr_admin" && deletions.length > 0 && delCard && delList) {
+          delCard.classList.remove("hidden");
+          document.getElementById("dashDeletionAuditCount").textContent = deletions.length;
+          delList.innerHTML = deletions.map((del) => `
+            <div class="bg-white border border-rose-200 rounded-xl px-3 py-2 text-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <strong class="text-rose-900">${del.fullName} (${del.empId})</strong> &bull;
+                <span class="font-bold text-slate-700">${del.companyEntity}</span>
+                <span class="block text-slate-700 mt-0.5">Reason: <strong>${del.reason}</strong></span>
+              </div>
+              <span class="text-[10px] font-semibold text-slate-500">Removed by ${del.deletedBy} &bull; ${del.deletedAt}</span>
+            </div>
+          `).join("");
+        } else if (delCard) {
+          delCard.classList.add("hidden");
+        }
 
         if (currentUserProfile.role === "hr_admin" && recoveries.length > 0) {
           recCard.classList.remove("hidden");
