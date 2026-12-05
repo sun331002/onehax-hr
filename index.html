@@ -599,6 +599,40 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
 </style>
 
   <meta name="onehax-version" content="V3.3" />
+
+<style id="onehax-v3-4-weekend-column-contrast-fix">
+/* V3.4: make weekend columns visibly distinct from weekdays across the full planner grid.
+   Apply to header and every body cell, including row hover states. */
+#leavePlannerGridTable thead th.oh-weekend-col {
+  background-color:#C9D9E8 !important; color:#24435F !important;
+  box-shadow:inset 1px 0 rgba(65,96,125,.16), inset -1px 0 rgba(65,96,125,.16) !important;
+}
+#leavePlannerGridTable tbody td.oh-weekend-col,
+#leavePlannerGridTable tbody tr:hover td.oh-weekend-col {
+  background-color:#D5E1EC !important;
+  box-shadow:inset 1px 0 rgba(65,96,125,.12), inset -1px 0 rgba(65,96,125,.12) !important;
+}
+#leavePlannerGridTable thead th.oh-holiday-col,
+#leavePlannerGridTable tbody td.oh-holiday-col,
+#leavePlannerGridTable tbody tr:hover td.oh-holiday-col {
+  background-color:#F4DFAE !important; color:#694B18 !important;
+}
+html[data-theme="dark"] #leavePlannerGridTable thead th.oh-weekend-col {
+  background-color:#496985 !important; color:#F1F6FB !important;
+  box-shadow:inset 1px 0 rgba(207,226,243,.22), inset -1px 0 rgba(207,226,243,.22) !important;
+}
+html[data-theme="dark"] #leavePlannerGridTable tbody td.oh-weekend-col,
+html[data-theme="dark"] #leavePlannerGridTable tbody tr:hover td.oh-weekend-col {
+  background-color:#3A536C !important;
+  box-shadow:inset 1px 0 rgba(207,226,243,.15), inset -1px 0 rgba(207,226,243,.15) !important;
+}
+html[data-theme="dark"] #leavePlannerGridTable thead th.oh-holiday-col,
+html[data-theme="dark"] #leavePlannerGridTable tbody td.oh-holiday-col,
+html[data-theme="dark"] #leavePlannerGridTable tbody tr:hover td.oh-holiday-col {
+  background-color:#66542F !important; color:#FFE8B4 !important;
+}
+</style>
+
 </head>
 <body class="min-h-screen font-sans antialiased text-[#3B2638] selection:bg-[#B58DAF] selection:text-white">
 
