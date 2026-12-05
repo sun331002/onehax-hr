@@ -402,7 +402,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
   #dashboardTab #dashMetricMovementSub, #dashboardTab #dashMetricFinancialSub,
   #dashboardTab #dashMetricAbsenceSub { color:#60758B !important; }
   #globalAnnouncementBar {
-    position:sticky; top:8px; z-index:40;
+    position:static !important; top:auto !important; z-index:auto !important;
     background:linear-gradient(110deg,#E4EDF5,#EDF2F7) !important;
     border-color:#C8D6E3 !important; box-shadow:0 5px 16px rgba(30,58,83,.10) !important;
   }
@@ -446,9 +446,155 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
   html[data-theme="dark"] #incentivePaymentRows tr { border-color:#405267 !important; }
   html[data-theme="dark"] #incentivePaymentRows button { background:#49323A !important; color:#FFD9DE !important; border-color:#77515B !important; }
   @media (max-width:720px) {
-    #globalAnnouncementBar { top:4px; }
     #adminIncentivePanel > div:first-child > div:last-child { text-align:left; }
   }
+</style>
+
+
+<style id="onehax-enterprise-blue-v3-2-refinements">
+/* ======================================================================
+   ONEHAX HR PORTAL V3.2 — THEME, READABILITY & PLANNER REFINEMENTS
+   Based on V3.1. Business/Firebase modules are intentionally untouched.
+   ====================================================================== */
+:root {
+  --oh-page:#E7EDF3;
+  --oh-shell:#EAF0F6;
+  --oh-surface:#E3EBF3;
+  --oh-surface-2:#DCE6F0;
+  --oh-card:#F3F7FA;
+  --oh-input:#FFFFFF;
+  --oh-ink:#24364A;
+  --oh-muted:#60758B;
+  --oh-border:#C8D5E2;
+}
+/* Announcement is shared across tabs but scrolls naturally with the document. */
+#globalAnnouncementBar {
+  position:static !important;
+  inset:auto !important;
+  z-index:auto !important;
+  transform:none !important;
+  box-shadow:0 2px 8px rgba(30,58,83,.045) !important;
+  margin-bottom:0 !important;
+}
+/* Keep the whole application canvas neutral; brand blue is reserved for actions. */
+body:not([data-theme]) { background:var(--oh-page) !important; }
+#appView { background:transparent !important; }
+#appView nav .tab-btn.oh-tab-active { background:#286DA8 !important; color:#fff !important; border-color:#286DA8 !important; }
+#appView nav .tab-btn.oh-tab-inactive { background:#E4EBF2 !important; color:#263B50 !important; border-color:#CFD9E4 !important; }
+/* Planner weekend columns: subtle continuous tint, not green outline boxes. */
+#leavePlannerGridTable .oh-weekend-col { background:#E3EBF3 !important; }
+#leavePlannerGridTable thead .oh-weekend-col { background:#D7E3EE !important; color:#34516D !important; }
+#leavePlannerGridTable .oh-holiday-col { background:#F6E9C8 !important; color:#72531D !important; }
+#leavePlannerGridTable td.sticky { background:#F3F7FA !important; }
+/* The leave code itself remains a compact badge; the full reason is shown in a readable tooltip. */
+.oh-live-tooltip {
+  position:fixed; z-index:99999; max-width:min(320px, calc(100vw - 24px));
+  padding:9px 12px; border-radius:9px; border:1px solid #52677D;
+  background:#173D63; color:#F7FAFD; font:600 12px/1.45 Inter,system-ui,sans-serif;
+  box-shadow:0 8px 24px rgba(0,0,0,.22); white-space:normal;
+  pointer-events:none; display:none;
+}
+.oh-leave-code { cursor:help; outline-offset:2px; }
+/* Modal form fields must have paired foreground/background contrast in Dark Mode. */
+html[data-theme="dark"] #empModal input,
+html[data-theme="dark"] #empModal select,
+html[data-theme="dark"] #empModal textarea,
+html[data-theme="dark"] #changePasswordModal input,
+html[data-theme="dark"] #recoveryModal input,
+html[data-theme="dark"] #announcementModal input,
+html[data-theme="dark"] #announcementModal textarea,
+html[data-theme="dark"] #duplicateYearModal select,
+html[data-theme="dark"] #holidayModal input,
+html[data-theme="dark"] #holidayModal select,
+html[data-theme="dark"] #holidayModal textarea {
+  background:#293B50 !important; color:#F1F5F9 !important;
+  -webkit-text-fill-color:#F1F5F9 !important;
+  border-color:#526A82 !important; caret-color:#FFFFFF !important;
+}
+html[data-theme="dark"] #empModal input::placeholder,
+html[data-theme="dark"] #empModal textarea::placeholder,
+html[data-theme="dark"] #changePasswordModal input::placeholder,
+html[data-theme="dark"] #recoveryModal input::placeholder,
+html[data-theme="dark"] #announcementModal input::placeholder,
+html[data-theme="dark"] #announcementModal textarea::placeholder { color:#A9B9C9 !important; -webkit-text-fill-color:#A9B9C9 !important; }
+html[data-theme="dark"] #empModal select option,
+html[data-theme="dark"] #changePasswordModal select option { background:#293B50 !important; color:#F1F5F9 !important; }
+html[data-theme="dark"] #empModal label,
+html[data-theme="dark"] #empModal h4,
+html[data-theme="dark"] #empModal h5,
+html[data-theme="dark"] #empModal .text-slate-600,
+html[data-theme="dark"] #empModal .text-slate-700,
+html[data-theme="dark"] #changePasswordModal label,
+html[data-theme="dark"] #changePasswordModal p { color:#D4DEE8 !important; }
+html[data-theme="dark"] #empModal .bg-white { background:#293B50 !important; }
+html[data-theme="dark"] #empModal #modalEmpStatusBadge { background:#D9F2E6 !important; color:#145A43 !important; }
+html[data-theme="dark"] #empModal #modalEmpTenureBadge { background:#DCE8F3 !important; color:#24466A !important; }
+html[data-theme="dark"] #empModal > div:last-child,
+html[data-theme="dark"] #empModal .shrink-0.bg-\[\#F4E6EC\] { background:#202F40 !important; border-color:#43586D !important; }
+html[data-theme="dark"] #empModal #closeModalBottomBtn,
+html[data-theme="dark"] #changePasswordModal #cancelCpBtn,
+html[data-theme="dark"] #recoveryModal button[id^="close"],
+html[data-theme="dark"] #holidayModal button { background:#40566D !important; color:#F4F7FA !important; border-color:#60778E !important; }
+html[data-theme="dark"] #empModal #saveProfileEditBtn,
+html[data-theme="dark"] #changePasswordModal button[type="submit"] { background:#367FB5 !important; color:#FFFFFF !important; }
+html[data-theme="dark"] #empModal #modalFooterEmpName,
+html[data-theme="dark"] #empModal .text-slate-700 { color:#DCE6EF !important; }
+html[data-theme="dark"] #empModal #modalInlineError { background:#4A2932 !important; color:#FFE3E7 !important; border-color:#96535E !important; }
+/* Password modal: description and neutral action remain readable without hover. */
+html[data-theme="dark"] #changePasswordModal > div { background:#202F40 !important; border-color:#43586D !important; }
+html[data-theme="dark"] #changePasswordModal h3 { color:#F0F4F8 !important; }
+html[data-theme="dark"] #changePasswordModal p:not(#cpErrorMsg) { color:#C0CCDA !important; }
+html[data-theme="dark"] #changePasswordModal #cancelCpBtn { background:#40566D !important; color:#FFFFFF !important; border:1px solid #60778E !important; }
+/* Complete Dark Theme palette: all app workspaces, panels and data surfaces stay in the same slate family. */
+html[data-theme="dark"] { color-scheme:dark; }
+html[data-theme="dark"] body { background:#182432 !important; color:#EAF0F6 !important; }
+html[data-theme="dark"] #appView { background:transparent !important; color:#EAF0F6 !important; }
+html[data-theme="dark"] #appView .tab-panel { color:#EAF0F6 !important; }
+html[data-theme="dark"] #appView .tab-panel > div[class*="rounded"],
+html[data-theme="dark"] #appView .tab-panel > section[class*="rounded"] { background:#202F40 !important; border-color:#40566D !important; }
+html[data-theme="dark"] #globalAnnouncementBar { background:#202F40 !important; border-color:#40566D !important; box-shadow:none !important; }
+html[data-theme="dark"] #globalAnnouncementBar > div:last-child > div { background:#293B50 !important; border-color:#43586D !important; }
+html[data-theme="dark"] #globalAnnouncementBar h2,
+html[data-theme="dark"] #globalAnnouncementBar strong { color:#F0F4F8 !important; }
+html[data-theme="dark"] #globalAnnouncementBar p,
+html[data-theme="dark"] #globalAnnouncementBar span { color:#C0CCDA !important; }
+html[data-theme="dark"] #leavePlannerGridTable { background:#293B50 !important; color:#EAF0F6 !important; }
+html[data-theme="dark"] #leavePlannerGridTable th,
+html[data-theme="dark"] #leavePlannerGridTable td { border-color:#40566D !important; }
+html[data-theme="dark"] #leavePlannerGridTable .oh-weekend-col { background:#26394D !important; }
+html[data-theme="dark"] #leavePlannerGridTable thead .oh-weekend-col { background:#344C63 !important; color:#E3ECF5 !important; }
+html[data-theme="dark"] #leavePlannerGridTable .oh-holiday-col { background:#55482D !important; color:#FFE4A6 !important; }
+html[data-theme="dark"] #leavePlannerGridTable td.sticky { background:#293B50 !important; color:#EAF0F6 !important; }
+html[data-theme="dark"] #leavePlannerGridTable .text-slate-600,
+html[data-theme="dark"] #leavePlannerGridTable .text-slate-700 { color:#C0CCDA !important; }
+html[data-theme="dark"] #leavePlannerGridTable tr:hover { background:#30465D !important; }
+html[data-theme="dark"] #leavePlannerGridTable .oh-live-tooltip { background:#0F2235 !important; color:#F7FAFD !important; border-color:#607A93 !important; }
+html[data-theme="dark"] #appView .tab-panel input,
+html[data-theme="dark"] #appView .tab-panel select,
+html[data-theme="dark"] #appView .tab-panel textarea { background:#293B50 !important; color:#F1F5F9 !important; border-color:#526A82 !important; }
+html[data-theme="dark"] #appView .tab-panel input::placeholder,
+html[data-theme="dark"] #appView .tab-panel textarea::placeholder { color:#A9B9C9 !important; }
+html[data-theme="dark"] #appView .tab-panel select option { background:#293B50 !important; color:#F1F5F9 !important; }
+html[data-theme="dark"] #appView .tab-panel button:not(.oh-tab-active):not(.oh-tab-inactive) { color:inherit; }
+html[data-theme="dark"] #appView > header button:not(.theme-toggle) { background:#E5EDF5 !important; color:#1D3852 !important; }
+html[data-theme="dark"] #appView nav .tab-btn.oh-tab-inactive { background:#26394D !important; color:#E4EDF6 !important; border-color:#40566D !important; }
+html[data-theme="dark"] #appView nav .tab-btn.oh-tab-active { background:#367FB5 !important; color:#FFFFFF !important; border-color:#367FB5 !important; }
+html[data-theme="dark"] #appView .bg-white { background-color:#293B50 !important; }
+html[data-theme="dark"] #appView .text-slate-500,
+html[data-theme="dark"] #appView .text-slate-600,
+html[data-theme="dark"] #appView .text-slate-700 { color:#B9C8D7 !important; }
+html[data-theme="dark"] #appView .border-slate-200,
+html[data-theme="dark"] #appView .border-slate-300 { border-color:#40566D !important; }
+html[data-theme="dark"] #appView table,
+html[data-theme="dark"] #appView table tbody { background:#293B50 !important; color:#E4EDF6 !important; }
+html[data-theme="dark"] #appView table thead { background:#26394D !important; color:#E4EDF6 !important; }
+html[data-theme="dark"] #appView table tbody tr:nth-child(even) { background:#26384A !important; }
+html[data-theme="dark"] #appView table tbody tr:hover { background:#30465D !important; }
+html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
+@media (max-width:720px) {
+  #globalAnnouncementBar { position:static !important; }
+  #globalAnnouncementBar > div:last-child > div { width:100%; }
+}
 </style>
 
 </head>
@@ -478,7 +624,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
       </div>
       <div class="login-theme-row">
         <span>Appearance</span>
-        <button id="themeModeLoginBtn" type="button" class="theme-toggle theme-toggle-login" data-theme-toggle aria-label="Change appearance" title="Change appearance">◐ <span>Theme: System</span></button>
+        <button id="themeModeLoginBtn" type="button" class="theme-toggle theme-toggle-login" data-theme-toggle aria-label="Change appearance" title="Change appearance">◐ <span>Theme: Light</span></button>
       </div>
 
       <form id="loginForm" class="space-y-3.5" autocomplete="off">
@@ -601,7 +747,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
         <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-xl bg-[#F4E6EC] border border-[#FFF7E6] text-[10px] font-bold text-[#3B2638]" title="Auto-locks on page refresh or after 10 minutes of inactivity">
           Auto-Lock: 10m Idle / Refresh
         </span>
-        <button id="themeModeBtn" type="button" class="theme-toggle" data-theme-toggle aria-label="Change appearance" title="Change appearance">◐ <span>Theme: System</span></button>
+        <button id="themeModeBtn" type="button" class="theme-toggle" data-theme-toggle aria-label="Change appearance" title="Change appearance">◐ <span>Theme: Light</span></button>
         <button
           id="openChangePwdBtn"
           type="button"
@@ -619,7 +765,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
       </div>
     </header>
 
-    <!-- GLOBAL PINNED COMPANY ANNOUNCEMENTS — visible across every tab -->
+    <!-- GLOBAL COMPANY ANNOUNCEMENTS — visible across every tab in normal page flow -->
     <section id="globalAnnouncementBar" class="hidden rounded-2xl border p-3.5 shadow-sm" aria-live="polite">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
         <div class="flex items-center gap-2">
@@ -5125,9 +5271,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
         const dow = dt.getDay();
         const isWeekend = dow === 0 || dow === 6;
         const holName = getActiveHolidayName(dateStr);
-        const thBg = holName
-          ? "bg-amber-200/80 text-amber-950"
-          : (isWeekend ? "bg-[#E4F2EA]/70 text-[#3B2638]" : "");
+        const thBg = holName ? "oh-holiday-col" : (isWeekend ? "oh-weekend-col" : "");
         headHtml += `<th class="py-1.5 px-0 text-center font-bold border-l border-slate-200/80 ${thBg}" title="${holName ? `KL Public Holiday: ${holName}` : dateStr}">
           <span class="block leading-tight text-[9px]">${String(d).padStart(2, "0")}</span>
           <span class="block leading-tight text-[8px] font-normal ${holName ? "font-extrabold text-amber-900" : "text-slate-600"}">${holName ? "PH" : DAYS_SHORT[dow].slice(0, 2)}</span>
@@ -5168,9 +5312,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
           const holName = getActiveHolidayName(dateStr);
           const match = empLeaves.find((l) => Array.isArray(l.datesList) && l.datesList.includes(dateStr));
 
-          const cellBg = holName
-            ? "bg-amber-100/70"
-            : (isWeekend ? "bg-[#F4E6EC]/85" : "");
+          const cellBg = holName ? "oh-holiday-col" : (isWeekend ? "oh-weekend-col" : "");
 
           if (match) {
             const w = (match.dayWeights && typeof match.dayWeights[dateStr] === "number")
@@ -5187,7 +5329,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
               ? `${match.leaveType} (${w}d): ${match.reason}`
               : `${match.leaveType} (${w}d)`;
             rowCells += `<td class="p-0.5 text-center border-l border-slate-200/70 ${cellBg}">
-              <span class="block w-full py-0.5 rounded-[3px] text-[8.5px] font-extrabold leading-none ${cellStyle}" title="${hoverTitle}">${code}</span>
+              <span class="block w-full py-0.5 rounded-[3px] text-[8.5px] font-extrabold leading-none ${cellStyle} oh-leave-code" data-leave-tooltip="${escapeIncentiveText(hoverTitle)}" tabindex="0" aria-label="${escapeIncentiveText(hoverTitle)}">${code}</span>
             </td>`;
           } else if (holName) {
             rowCells += `<td class="p-0.5 text-center border-l border-slate-200/70 ${cellBg}" title="KL Public Holiday: ${holName}">
@@ -6197,42 +6339,87 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
     document.getElementById("approveKpiBtn").addEventListener("click", () => saveMonthlyKpi("Approved"));
   </script>
 
+
+<script>
+(() => {
+  const table = document.getElementById('leavePlannerGridTable');
+  if (!table) return;
+  const tip = document.createElement('div');
+  tip.className = 'oh-live-tooltip';
+  tip.setAttribute('role', 'tooltip');
+  document.body.appendChild(tip);
+  let active = null;
+  function show(target) {
+    if (!target || !target.dataset.leaveTooltip) return;
+    active = target;
+    tip.textContent = target.dataset.leaveTooltip;
+    tip.style.display = 'block';
+    const rect = target.getBoundingClientRect();
+    const tipRect = tip.getBoundingClientRect();
+    let top = rect.top - tipRect.height - 9;
+    if (top < 8) top = rect.bottom + 9;
+    let left = rect.left + rect.width / 2;
+    const half = tipRect.width / 2;
+    left = Math.max(12 + half, Math.min(window.innerWidth - 12 - half, left));
+    tip.style.top = `${top}px`;
+    tip.style.left = `${left}px`;
+    tip.style.transform = 'translateX(-50%)';
+  }
+  function hide(target) {
+    if (target && active !== target) return;
+    active = null;
+    tip.style.display = 'none';
+  }
+  table.addEventListener('pointerover', (event) => {
+    const target = event.target.closest('[data-leave-tooltip]');
+    if (target) show(target);
+  });
+  table.addEventListener('pointerout', (event) => {
+    const target = event.target.closest('[data-leave-tooltip]');
+    if (target && !target.contains(event.relatedTarget)) hide(target);
+  });
+  table.addEventListener('focusin', (event) => {
+    const target = event.target.closest('[data-leave-tooltip]');
+    if (target) show(target);
+  });
+  table.addEventListener('focusout', (event) => {
+    const target = event.target.closest('[data-leave-tooltip]');
+    if (target) hide(target);
+  });
+  window.addEventListener('scroll', () => { if (active) show(active); }, true);
+  window.addEventListener('resize', () => { if (active) show(active); });
+})();
+</script>
+
 <script>
 (() => {
   const STORAGE_KEY = 'onehax-hr-theme-mode';
   const root = document.documentElement;
-  const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  const allowed = ['system', 'light', 'dark'];
-  let mode = 'system';
+  let mode = 'light';
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (allowed.includes(saved)) mode = saved;
+    // Migrate the former System setting to Light; only Light and Dark remain selectable.
+    if (saved === 'dark' || saved === 'light') mode = saved;
+    else if (saved === 'system') { mode = 'light'; localStorage.setItem(STORAGE_KEY, 'light'); }
   } catch (_) {}
 
-  const label = (value) => value === 'system' ? 'System' : value === 'dark' ? 'Dark' : 'Light';
   function applyTheme() {
-    const resolved = mode === 'system' ? (media && media.matches ? 'dark' : 'light') : mode;
     root.setAttribute('data-theme-mode', mode);
-    root.setAttribute('data-theme', resolved);
+    root.setAttribute('data-theme', mode);
     document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
       const text = button.querySelector('span');
-      if (text) text.textContent = `Theme: ${label(mode)}`;
-      button.setAttribute('aria-label', `Appearance: ${label(mode)}. Activate to change theme.`);
-      button.setAttribute('title', `Appearance: ${label(mode)}. Click to cycle System, Light, Dark.`);
+      if (text) text.textContent = `Theme: ${mode === 'dark' ? 'Dark' : 'Light'}`;
+      button.setAttribute('aria-label', `Appearance: ${mode === 'dark' ? 'Dark' : 'Light'}. Activate to switch theme.`);
+      button.setAttribute('title', `Appearance: ${mode === 'dark' ? 'Dark' : 'Light'}. Click to switch between Light and Dark.`);
+      button.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
     });
   }
-  function cycleTheme() {
-    const next = (allowed.indexOf(mode) + 1) % allowed.length;
-    mode = allowed[next];
+  function toggleTheme() {
+    mode = mode === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem(STORAGE_KEY, mode); } catch (_) {}
     applyTheme();
   }
-  document.querySelectorAll('[data-theme-toggle]').forEach((button) => button.addEventListener('click', cycleTheme));
-  if (media) {
-    const onSystemChange = () => { if (mode === 'system') applyTheme(); };
-    if (typeof media.addEventListener === 'function') media.addEventListener('change', onSystemChange);
-    else if (typeof media.addListener === 'function') media.addListener(onSystemChange);
-  }
+  document.querySelectorAll('[data-theme-toggle]').forEach((button) => button.addEventListener('click', toggleTheme));
   applyTheme();
 })();
 </script>
