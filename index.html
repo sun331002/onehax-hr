@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OneHax | HR Portal</title>
+  <title>OneHax | HR Portal V3.3</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -504,6 +504,7 @@ html[data-theme="dark"] #recoveryModal input,
 html[data-theme="dark"] #announcementModal input,
 html[data-theme="dark"] #announcementModal textarea,
 html[data-theme="dark"] #duplicateYearModal select,
+html[data-theme="dark"] #usaReturnDate,
 html[data-theme="dark"] #holidayModal input,
 html[data-theme="dark"] #holidayModal select,
 html[data-theme="dark"] #holidayModal textarea {
@@ -597,6 +598,7 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
 }
 </style>
 
+  <meta name="onehax-version" content="V3.3" />
 </head>
 <body class="min-h-screen font-sans antialiased text-[#3B2638] selection:bg-[#B58DAF] selection:text-white">
 
@@ -1822,6 +1824,7 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
               <option value="MC">Sick / Medical Leave (MC)</option>
               <option value="PAT-L">Paternity Leave</option>
               <option value="OFF-REPLC">Replacement Leave (OFF-REPLC)</option>
+              <option value="USA">Uncertified Sickness Absence (No MC)</option>
               <option value="UL">Unpaid Leave (UL)</option>
               <option value="WFH">Work From Home (WFH)</option>
             </select>
@@ -1844,6 +1847,12 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
           <div>
             <label class="block text-xs font-bold text-[#3B2638] mb-1">End Date <span class="text-rose-600 font-bold">*</span></label>
             <input type="text" readonly id="leaveEndDate" required placeholder="Select date..." class="date-picker-input cursor-pointer w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-[#3B2638]" />
+          </div>
+
+          <div id="usaReturnDateWrap" class="hidden">
+            <label class="block text-xs font-bold text-[#3B2638] mb-1">Date Returned to Work <span class="text-rose-600 font-bold">*</span></label>
+            <input type="date" id="usaReturnDate" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-[#3B2638]" />
+            <p class="text-[10px] text-slate-600 mt-1">Submit within 3 working days after returning to work. Weekends and configured public holidays are excluded.</p>
           </div>
 
           <div class="sm:col-span-2 md:col-span-4">
@@ -2466,7 +2475,7 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAuth, setPersistence, inMemoryPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, EmailAuthProvider, reauthenticateWithCredential, updatePassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, deleteDoc, collection, getDocs, query, where, orderBy, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, deleteDoc, collection, getDocs, query, where, orderBy, serverTimestamp, writeBatch, arrayUnion } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDFtUhpv9nfkeE0s7jLIDuCBNXFrFDmtO0",
@@ -4881,6 +4890,7 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
           document.getElementById("leaveEndDate").value = formatDateObj(new Date(startObj.getFullYear(), startObj.getMonth(), startObj.getDate() + span));
         }
       }
+      updateUncertifiedSicknessFields();
       updateLeaveCalcPreview();
       updateLeaveFormElWarning();
     });
@@ -4897,6 +4907,7 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
     });
     document.getElementById("leaveEndDate").addEventListener("change", updateLeaveCalcPreview);
     document.getElementById("leaveSessionSelect").addEventListener("change", updateLeaveCalcPreview);
+    updateUncertifiedSicknessFields();
 
     function populateLeaveApplicantSelector(list) {
       const sel = document.getElementById("leaveApplicantSelect");
@@ -4956,10 +4967,13 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
       const rawRemBF = Number(Math.max(0, entBF - usedFromBF).toFixed(1));
       const bfExpired = isPastQ1 && rawRemBF > 0;
       const remBF = isPastQ1 ? 0 : rawRemBF;
-      const remAL = Number(Math.max(0, entAL - takenAL).toFixed(1));
+      const advanceALDays = allLeaveRequests
+        .filter((l) => l.employeeUid === emp.uid && l.leaveType === "USA" && l.status === "Approved" && l.resolutionType === "ADVANCE_AL" && String(l.advanceALYear || "") === curYear)
+        .reduce((sum, l) => sum + (Number(l.daysCount) || 0), 0);
+      const remAL = Number(Math.max(0, entAL - takenAL - advanceALDays).toFixed(1));
 
       return {
-        entAL, takenAL, remAL,
+        entAL, takenAL, advanceALDays, remAL,
         entBF, usedFromBF, remBF, bfExpired,
         entMC, takenMC, remMC: Number(Math.max(0, entMC - takenMC).toFixed(1)),
         entHL, takenHL, remHL: Number(Math.max(0, entHL - takenHL).toFixed(1)),
@@ -5015,7 +5029,7 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
         : "";
       document.getElementById("myLeaveBalanceSummary").innerHTML = `
         ${bfChip}
-        <span class="px-2.5 py-1 rounded-xl bg-[#F4E6EC] border border-[#B58DAF]/40 text-[#5A3455]">Annual Leave: ${b.remAL} / ${b.entAL} Days Left</span>
+        <span class="px-2.5 py-1 rounded-xl bg-[#F4E6EC] border border-[#B58DAF]/40 text-[#5A3455]">Annual Leave: ${b.remAL} / ${b.entAL} Days Left${b.advanceALDays ? ` (includes ${b.advanceALDays}d advance)` : ""}</span>
         <span class="px-2.5 py-1 rounded-xl bg-[#F4E6EC] border border-[#D9A7A7] text-[#3B2638]">Sick (MC): ${b.remMC} / ${b.entMC} Days Left</span>
         <span class="px-2.5 py-1 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900">Hospitalisation: ${b.remHL} / ${b.entHL} Days Left</span>
       `;
@@ -5058,7 +5072,7 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
         ? allLeaveRequests.filter((l) => visibleDirectoryEmployees.some((e) => e.uid === l.employeeUid))
         : allLeaveRequests.filter((l) => l.employeeUid === currentUserUid);
 
-      const pendingCount = visibleReqs.filter((l) => l.status === "Pending").length;
+      const pendingCount = visibleReqs.filter((l) => l.status === "Pending" || l.status === "Pending HR Review").length;
       const badge = document.getElementById("pendingLeaveCountBadge");
       badge.textContent = pendingCount;
       badge.classList.toggle("hidden", pendingCount === 0);
@@ -5067,6 +5081,30 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
       updateMyLeaveBalanceBanner();
       renderLeaveRequestsTable(visibleReqs);
       renderLeavePlannerGrid();
+    }
+
+    function countWorkingDaysAfter(dateObj, endObj) {
+      let count = 0;
+      const cur = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const end = new Date(endObj.getFullYear(), endObj.getMonth(), endObj.getDate());
+      while (cur < end) {
+        cur.setDate(cur.getDate() + 1);
+        const day = cur.getDay();
+        const iso = `${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,"0")}-${String(cur.getDate()).padStart(2,"0")}`;
+        if (day !== 0 && day !== 6 && !getActiveHolidayName(iso)) count++;
+      }
+      return count;
+    }
+
+    function updateUncertifiedSicknessFields() {
+      const isUSA = document.getElementById("leaveTypeSelect").value === "USA";
+      const wrap = document.getElementById("usaReturnDateWrap");
+      const input = document.getElementById("usaReturnDate");
+      wrap.classList.toggle("hidden", !isUSA);
+      input.required = isUSA;
+      if (isUSA) {
+        document.getElementById("leaveCalcPreviewBadge").textContent = "HR review required; no automatic deduction";
+      }
     }
 
     document.getElementById("applyLeaveForm").addEventListener("submit", async (e) => {
@@ -5078,10 +5116,22 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
       const startStr = document.getElementById("leaveStartDate").value.trim();
       const endStr = document.getElementById("leaveEndDate").value.trim();
       const reason = document.getElementById("leaveReasonInput").value.trim();
+      const returnDateValue = document.getElementById("usaReturnDate").value;
 
       const startObj = parseAnyDate(startStr);
       const endObj = parseAnyDate(endStr);
       if (!startObj || !endObj || endObj < startObj) { showToast("Please select valid Start and End Dates.", true); return; }
+
+      let usaReturnObj = null;
+      let usaLate = false;
+      if (leaveType === "USA") {
+        if (!returnDateValue) { showToast("Please enter the date you returned to work.", true); return; }
+        usaReturnObj = new Date(`${returnDateValue}T00:00:00`);
+        if (Number.isNaN(usaReturnObj.getTime()) || usaReturnObj < endObj) { showToast("Return-to-work date must be on or after the last day of absence.", true); return; }
+        const todayForUSA = new Date(); todayForUSA.setHours(0,0,0,0);
+        const deadlineDays = countWorkingDaysAfter(usaReturnObj, todayForUSA);
+        usaLate = deadlineDays > 3;
+      }
 
       if (leaveType === "MAT-L" && emp.gender === "Male") {
         showToast("Maternity Leave applies to female employees only.", true);
@@ -5123,8 +5173,8 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
         complianceNotes.push("Consecutive calendar days (incl. weekends & PH)");
       }
 
-      const canAutoApprove = isSupervisorOrAbove();
-      const initialStatus = canAutoApprove ? "Approved" : "Pending";
+      const canAutoApprove = isSupervisorOrAbove() && leaveType !== "USA";
+      const initialStatus = leaveType === "USA" ? "Pending HR Review" : (canAutoApprove ? "Approved" : "Pending");
       const startIso = `${startObj.getFullYear()}-${String(startObj.getMonth() + 1).padStart(2, "0")}-${String(startObj.getDate()).padStart(2, "0")}`;
 
       try {
@@ -5139,6 +5189,12 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
           managerUid: emp.managerUid || "",
           leaveType,
           session,
+          returnToWorkDate: leaveType === "USA" ? returnDateValue : "",
+          retrospectiveSubmission: leaveType === "USA",
+          lateRetrospectiveApplication: leaveType === "USA" ? usaLate : false,
+          policySubmissionWindowWorkingDays: leaveType === "USA" ? 3 : null,
+          resolutionType: "",
+          resolutionRemarks: "",
           startDate: startStr,
           endDate: endStr,
           startDateIso: startIso,
@@ -5154,10 +5210,13 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
         });
 
         document.getElementById("applyLeaveForm").reset();
+        updateUncertifiedSicknessFields();
         updateLeaveCalcPreview();
-        showToast(initialStatus === "Approved"
-          ? `Leave approved & added to planner (${daysCount} day(s) deducted).`
-          : `Leave application submitted (${daysCount} day(s)) for Manager approval.`);
+        showToast(leaveType === "USA"
+          ? (usaLate ? "Uncertified sickness request submitted late and flagged for HR review." : "Uncertified sickness request submitted for HR review.")
+          : (initialStatus === "Approved"
+            ? `Leave approved & added to planner (${daysCount} day(s) deducted).`
+            : `Leave application submitted (${daysCount} day(s)) for Manager approval.`));
         await loadLeaveRequests();
         if (isSupervisorOrAbove()) renderDashboard();
       } catch (err) {
@@ -5179,7 +5238,9 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
         const elAlertBadge = l.isSecondPlusEl ? `<span class="ml-1.5 px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-black uppercase">2nd+ EL Alert</span>` : "";
         const statusCls = l.status === "Approved"
           ? "bg-emerald-100 text-emerald-900 border border-emerald-300"
-          : l.status === "Rejected"
+          : l.status === "Pending HR Review"
+            ? "bg-amber-100 text-amber-900 border border-amber-300"
+            : l.status === "Rejected"
             ? "bg-rose-100 text-rose-800 border border-rose-300"
             : "bg-[#F4E6EC] text-[#3B2638] border border-[#D9A7A7]";
 
@@ -5192,17 +5253,24 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
             <td class="py-2.5 px-3 text-[#3B2638]">
               ${l.reason}
               ${l.complianceNotes ? `<span class="block text-[11px] font-bold text-amber-800 mt-0.5">${l.complianceNotes}</span>` : ""}
+              ${l.leaveType === "USA" ? `<span class="block text-[11px] font-bold ${l.lateRetrospectiveApplication ? "text-rose-700" : "text-amber-800"} mt-0.5">${l.lateRetrospectiveApplication ? "Late Retrospective Application" : "Within 3-working-day submission window"} · Returned: ${l.returnToWorkDate || "-"}</span>${l.resolutionLabel ? `<span class="block text-[11px] font-bold text-blue-800 mt-0.5">HR Decision: ${l.resolutionLabel}</span>` : ""}${l.resolutionRemarks ? `<span class="block text-[11px] text-slate-600 mt-0.5">HR Remarks: ${l.resolutionRemarks}</span>` : ""}` : ""}
             </td>
             <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full font-bold ${statusCls}">${l.status}</span></td>
             <td class="py-2.5 px-3 text-right whitespace-nowrap">
               <div class="inline-flex items-center justify-end gap-1.5">
-                ${(canApprove && l.leaveType === "AL" && l.status !== "Rejected") ? `
+                ${(canApprove && l.leaveType === "AL" && l.status !== "Rejected" && !l.isElTagged) ? `
                   <button type="button" data-id="${l.id}" class="tag-el-btn px-2.5 py-1 rounded-lg bg-[#F4E6EC] hover:bg-[#D9A7A7] hover:text-[#3B2638] text-[#92400E] border border-[#D9A7A7] text-[11px] font-extrabold transition">Tag as EL</button>
+                ` : ""}
+                ${(canApprove && l.isElTagged && !l.isElTagReverted) ? `
+                  <button type="button" data-id="${l.id}" class="undo-el-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-[11px] font-extrabold transition">Undo EL Tag</button>
+                ` : ""}
+                ${(canApprove && l.leaveType === "USA" && l.status === "Pending HR Review") ? `
+                  <button type="button" data-id="${l.id}" class="usa-review-btn px-2.5 py-1 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-extrabold">HR Review</button>
                 ` : ""}
                 ${(canApprove && l.status === "Pending") ? `
                   <button type="button" data-id="${l.id}" data-act="Approved" class="leave-act-btn px-2.5 py-1 rounded-lg bg-[#B58DAF] hover:bg-[#9D7297] text-white font-extrabold">Approve</button>
                   <button type="button" data-id="${l.id}" data-act="Rejected" class="leave-act-btn px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 font-bold">Reject</button>
-                ` : `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">${l.actionBy || "-"}</span>`}
+                ` : (l.status === "Pending HR Review" ? "" : `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">${l.actionBy || "-"}</span>`)}
               </div>
             </td>
           </tr>
@@ -5211,17 +5279,94 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
 
       tbody.querySelectorAll(".tag-el-btn").forEach((btn) => {
         btn.addEventListener("click", async () => {
+          if (!window.confirm("Tag this approved AL record as EL? The original leave type will be retained for audit and can be restored.")) return;
+          const target = allLeaveRequests.find((x) => x.id === btn.dataset.id);
+          if (!target || target.leaveType !== "AL") return;
           try {
             await updateDoc(doc(db, "leaves", btn.dataset.id), {
               leaveType: "EL",
-              actionBy: currentUserProfile.fullName
+              originalLeaveTypeBeforeEL: target.leaveType,
+              isElTagged: true,
+              isElTagReverted: false,
+              elTaggedBy: currentUserProfile.fullName,
+              elTaggedByUid: currentUserUid,
+              elTaggedAt: serverTimestamp(),
+              actionBy: currentUserProfile.fullName,
+              auditTrail: arrayUnion({ action: "TAG_AS_EL", originalLeaveType: target.leaveType, changedLeaveType: "EL", actionBy: currentUserProfile.fullName, actionByUid: currentUserUid, actionAt: new Date().toISOString() })
             });
-            showToast("Updated leave type from AL to Emergency Leave (EL).");
+            showToast("Tagged as EL. Original AL details are retained.");
             await loadLeaveRequests();
             if (isSupervisorOrAbove()) renderDashboard();
-          } catch (err) {
-            showToast(`Error updating leave type: ${err.message}`, true);
-          }
+          } catch (err) { showToast(`Error updating leave type: ${err.message}`, true); }
+        });
+      });
+
+      tbody.querySelectorAll(".undo-el-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!window.confirm("Undo the EL tag and restore the original leave type? The audit history will remain.")) return;
+          const target = allLeaveRequests.find((x) => x.id === btn.dataset.id);
+          if (!target || !target.isElTagged || target.isElTagReverted || !target.originalLeaveTypeBeforeEL) return;
+          try {
+            await updateDoc(doc(db, "leaves", btn.dataset.id), {
+              leaveType: target.originalLeaveTypeBeforeEL,
+              isElTagReverted: true,
+              elTagRevertedBy: currentUserProfile.fullName,
+              elTagRevertedByUid: currentUserUid,
+              elTagRevertedAt: serverTimestamp(),
+              actionBy: currentUserProfile.fullName,
+              auditTrail: arrayUnion({ action: "UNDO_EL_TAG", restoredLeaveType: target.originalLeaveTypeBeforeEL, previouslyChangedTo: "EL", actionBy: currentUserProfile.fullName, actionByUid: currentUserUid, actionAt: new Date().toISOString() })
+            });
+            showToast(`EL tag undone. Original ${target.originalLeaveTypeBeforeEL} restored; audit history retained.`);
+            await loadLeaveRequests();
+            if (isSupervisorOrAbove()) renderDashboard();
+          } catch (err) { showToast(`Error undoing EL tag: ${err.message}`, true); }
+        });
+      });
+
+      tbody.querySelectorAll(".usa-review-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const choice = window.prompt(
+            "HR REVIEW — choose an outcome:\n1 = Advance AL (deduct from next year's AL)\n2 = Special Approval – Paid (no AL deduction, no salary deduction)\n3 = Special Approval – Unpaid\n4 = Unpaid Leave\n5 = Reject\n\nEnter 1, 2, 3, 4 or 5:",
+            "1"
+          );
+          if (choice === null) return;
+          const map = {
+            "1": { type: "ADVANCE_AL", status: "Approved", label: "Advance AL" },
+            "2": { type: "SPECIAL_PAID", status: "Approved", label: "Special Approval – Paid" },
+            "3": { type: "SPECIAL_UNPAID", status: "Approved", label: "Special Approval – Unpaid" },
+            "4": { type: "UNPAID_LEAVE", status: "Approved", label: "Unpaid Leave" },
+            "5": { type: "REJECTED", status: "Rejected", label: "Rejected" }
+          };
+          const selected = map[String(choice).trim()];
+          if (!selected) { showToast("Invalid HR review selection. No changes were saved.", true); return; }
+          const remarks = window.prompt(`Enter mandatory HR remarks for ${selected.label}:`, "");
+          if (remarks === null) return;
+          if (!remarks.trim()) { showToast("HR remarks are required. No changes were saved.", true); return; }
+          try {
+            await updateDoc(doc(db, "leaves", btn.dataset.id), {
+              status: selected.status,
+              resolutionType: selected.type,
+              resolutionLabel: selected.label,
+              resolutionRemarks: remarks.trim(),
+              actionBy: currentUserProfile.fullName,
+              actionByUid: currentUserUid,
+              approvedAt: serverTimestamp(),
+              advanceALYear: selected.type === "ADVANCE_AL" ? String(new Date().getFullYear() + 1) : "",
+              advanceALDays: selected.type === "ADVANCE_AL" ? (Number(l.daysCount) || 0) : 0,
+              auditTrail: arrayUnion({
+                action: "USA_HR_REVIEW",
+                resolutionType: selected.type,
+                resolutionLabel: selected.label,
+                remarks: remarks.trim(),
+                actionBy: currentUserProfile.fullName,
+                actionByUid: currentUserUid,
+                actionAt: new Date().toISOString()
+              })
+            });
+            showToast(`HR review recorded: ${selected.label}.`);
+            await loadLeaveRequests();
+            if (isSupervisorOrAbove()) renderDashboard();
+          } catch (err) { showToast(`Error saving HR review: ${err.message}`, true); }
         });
       });
 
