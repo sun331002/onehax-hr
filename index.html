@@ -81,12 +81,12 @@
    ====================================================================== */
 :root {
   color-scheme: light;
-  --oh-page: #F2F5F9;
-  --oh-shell: #E9EEF4;
-  --oh-surface: #E3EAF2;
-  --oh-surface-2: #DCE5EF;
-  --oh-card: #F4F7FA;
-  --oh-input: #FBFCFE;
+  --oh-page: #EAF0F5;
+  --oh-shell: #E7EDF3;
+  --oh-surface: #E8EEF4;
+  --oh-surface-2: #DFE8F1;
+  --oh-card: #F5F8FB;
+  --oh-input: #FFFFFF;
   --oh-header: #173D63;
   --oh-header-2: #245F91;
   --oh-primary: #286DA8;
@@ -369,6 +369,88 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
 }
 
   </style>
+
+<style id="onehax-enterprise-blue-v3-1-refinements">
+  :root {
+    --oh-page:#EAF0F5;
+    --oh-shell:#E7EDF3;
+    --oh-surface:#E8EEF4;
+    --oh-surface-2:#DFE8F1;
+    --oh-card:#F5F8FB;
+  }
+  body, #appView { background:var(--oh-page) !important; }
+  #appView { border-radius:0; }
+  #appView nav .tab-btn, #appView nav .tab-btn.oh-tab-inactive {
+    background:#E4EBF2 !important; color:#263B50 !important; border:1px solid #CFD9E4 !important;
+    box-shadow:0 1px 2px rgba(28,52,76,.04) !important;
+  }
+  #appView nav .tab-btn.oh-tab-active {
+    background:#286DA8 !important; color:#FFFFFF !important; border:1px solid #286DA8 !important;
+    box-shadow:0 4px 10px rgba(40,109,168,.16) !important;
+  }
+  #appView nav .tab-btn.oh-tab-inactive:hover { background:#D8E4EF !important; color:#1F3E5A !important; }
+  #dashboardTab [id^="dashMetric"] {
+    display:block !important; background:transparent !important; border:0 !important;
+    border-radius:0 !important; box-shadow:none !important; padding:0 !important;
+  }
+  #dashboardTab #dashMetricHeadcount, #dashboardTab #dashMetricGender,
+  #dashboardTab #dashMetricMovement, #dashboardTab #dashMetricFinancial,
+  #dashboardTab #dashMetricAwayToday {
+    color:#203D59 !important; font-weight:800 !important; line-height:1.15 !important;
+  }
+  #dashboardTab #dashMetricHeadcountSub, #dashboardTab #dashMetricDemoSub,
+  #dashboardTab #dashMetricMovementSub, #dashboardTab #dashMetricFinancialSub,
+  #dashboardTab #dashMetricAbsenceSub { color:#60758B !important; }
+  #globalAnnouncementBar {
+    position:sticky; top:8px; z-index:40;
+    background:linear-gradient(110deg,#E4EDF5,#EDF2F7) !important;
+    border-color:#C8D6E3 !important; box-shadow:0 5px 16px rgba(30,58,83,.10) !important;
+  }
+  #globalAnnouncementBar h2 { color:#1E466A !important; }
+  #globalAnnouncementBar > div:last-child > div {
+    background:#F6F9FC !important; border:1px solid #D4DFE9 !important;
+    border-radius:10px !important; padding:9px 11px !important;
+  }
+  #globalAnnouncementBar strong { color:#243D56 !important; }
+  #globalAnnouncementBar p { color:#5E7389 !important; }
+  #dashAnnouncementsLegacyCard { display:none !important; }
+  #dashAnnouncementsLegacyCard + div { grid-column:1 / -1 !important; }
+  #adminIncentivePanel {
+    background:linear-gradient(120deg,#E5EDF5,#EEF3F7) !important;
+    border-color:#C9D7E4 !important; color:#24364A !important;
+  }
+  #adminIncentivePanel > div:first-child > div:last-child { color:#1E5E91 !important; }
+  #adminIncentivePanel > div:nth-of-type(2) > div,
+  #adminIncentivePanel > div:last-child > div { background:#F4F7FA !important; border:1px solid #D6E0E9 !important; border-radius:12px; }
+  #recordPromotionBtn, #saveProbActionBtn { display:none !important; }
+  #saveIncentivePaymentBtn { background:#286DA8 !important; }
+  #saveIncentivePaymentBtn:hover { background:#1E5688 !important; }
+  #incentivePaymentRows tr { border-color:#D6E0E9 !important; }
+  #incentivePaymentRows td { color:#30465D !important; }
+  #incentivePaymentRows button { color:#9D3442 !important; border-color:#E4B9BF !important; background:#FFF5F5 !important; }
+  html[data-theme="dark"] body, html[data-theme="dark"] #appView { background:#1B2430 !important; }
+  html[data-theme="dark"] #appView nav .tab-btn.oh-tab-inactive { background:#253445 !important; color:#E2EAF2 !important; border-color:#405267 !important; }
+  html[data-theme="dark"] #appView nav .tab-btn.oh-tab-active { background:#397EB5 !important; color:#FFFFFF !important; border-color:#397EB5 !important; }
+  html[data-theme="dark"] #dashboardTab [id^="dashMetric"] { background:transparent !important; border:0 !important; box-shadow:none !important; }
+  html[data-theme="dark"] #dashboardTab #dashMetricHeadcount, html[data-theme="dark"] #dashboardTab #dashMetricGender,
+  html[data-theme="dark"] #dashboardTab #dashMetricMovement, html[data-theme="dark"] #dashboardTab #dashMetricFinancial,
+  html[data-theme="dark"] #dashboardTab #dashMetricAwayToday { color:#E4EDF6 !important; }
+  html[data-theme="dark"] #globalAnnouncementBar { background:#25384B !important; border-color:#405267 !important; }
+  html[data-theme="dark"] #globalAnnouncementBar > div:last-child > div { background:#304154 !important; border-color:#405267 !important; }
+  html[data-theme="dark"] #globalAnnouncementBar h2, html[data-theme="dark"] #globalAnnouncementBar strong { color:#E4EDF6 !important; }
+  html[data-theme="dark"] #globalAnnouncementBar p { color:#B5C4D3 !important; }
+  html[data-theme="dark"] #adminIncentivePanel { background:#25384B !important; border-color:#405267 !important; color:#E4EDF6 !important; }
+  html[data-theme="dark"] #adminIncentivePanel > div:nth-of-type(2) > div,
+  html[data-theme="dark"] #adminIncentivePanel > div:last-child > div { background:#304154 !important; border-color:#405267 !important; }
+  html[data-theme="dark"] #incentivePaymentRows td { color:#E0E8F1 !important; }
+  html[data-theme="dark"] #incentivePaymentRows tr { border-color:#405267 !important; }
+  html[data-theme="dark"] #incentivePaymentRows button { background:#49323A !important; color:#FFD9DE !important; border-color:#77515B !important; }
+  @media (max-width:720px) {
+    #globalAnnouncementBar { top:4px; }
+    #adminIncentivePanel > div:first-child > div:last-child { text-align:left; }
+  }
+</style>
+
 </head>
 <body class="min-h-screen font-sans antialiased text-[#3B2638] selection:bg-[#B58DAF] selection:text-white">
 
@@ -399,12 +481,12 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
         <button id="themeModeLoginBtn" type="button" class="theme-toggle theme-toggle-login" data-theme-toggle aria-label="Change appearance" title="Change appearance">◐ <span>Theme: System</span></button>
       </div>
 
-      <form id="loginForm" class="space-y-3.5">
+      <form id="loginForm" class="space-y-3.5" autocomplete="off">
         <div>
           <label class="block text-[11px] font-bold uppercase tracking-wider text-[#3B2638] mb-1">Login ID <span class="text-rose-600 font-bold">*</span></label>
           <input
             type="text"
-            id="loginIdInput"
+            id="loginIdInput" name="onehax-login-id" autocomplete="off"
             placeholder="e.g. EMP001"
             required
             autocomplete="off"
@@ -416,7 +498,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
           <label class="block text-[11px] font-bold uppercase tracking-wider text-[#3B2638] mb-1">Password <span class="text-rose-600 font-bold">*</span></label>
           <input
             type="password"
-            id="passwordInput"
+            id="passwordInput" name="onehax-password" autocomplete="new-password"
             placeholder="Enter your password"
             required
             autocomplete="new-password"
@@ -537,6 +619,23 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
       </div>
     </header>
 
+    <!-- GLOBAL PINNED COMPANY ANNOUNCEMENTS — visible across every tab -->
+    <section id="globalAnnouncementBar" class="hidden rounded-2xl border p-3.5 shadow-sm" aria-live="polite">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-blue-100 text-blue-800" aria-hidden="true">&#128226;</span>
+          <div>
+            <h2 class="text-sm font-extrabold">Company Announcements</h2>
+            <p class="text-[10px] font-medium">Latest company-wide updates</p>
+          </div>
+        </div>
+        <span class="text-[10px] font-bold uppercase tracking-wide">Notice Board</span>
+      </div>
+      <div id="dashAnnouncementsList" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+        <p class="font-medium">No announcements posted yet.</p>
+      </div>
+    </section>
+
     <!-- Personal Employee EL Compliance Notice Banner (Light Yellow, Zero Red Text) -->
     <div id="personalElAlertBanner" class="hidden bg-[#FEF9C3] border-2 border-[#EAB308] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-xs">
       <div class="flex items-center gap-2.5">
@@ -577,8 +676,8 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
         type="button"
         id="navDashboardBtn"
         data-tab="dashboardTab"
-        data-active-cls="bg-[#B58DAF] text-white border-2 border-[#FFF7E6] shadow-xs hover:bg-[#9D7297]"
-        data-inactive-cls="bg-[#F4E6EC] text-[#3B2638] border-[#FFF7E6] hover:bg-[#F4E6EC] hover:text-[#3B2638]"
+        data-active-cls="oh-tab-active"
+        data-inactive-cls="oh-tab-inactive"
         class="tab-btn hidden border px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-[#F4E6EC] text-[#3B2638] border-[#FFF7E6] hover:bg-[#F4E6EC] hover:text-[#3B2638]"
       >
         HR Dashboard
@@ -589,8 +688,8 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
         type="button"
         id="navKpiBtn"
         data-tab="kpiTab"
-        data-active-cls="bg-[#B58DAF] text-white border-2 border-[#FFF7E6] shadow-xs hover:bg-[#9D7297]"
-        data-inactive-cls="bg-[#F4E6EC] text-[#3B2638] border-[#FFF7E6] hover:bg-[#F4E6EC] hover:text-[#3B2638]"
+        data-active-cls="oh-tab-active"
+        data-inactive-cls="oh-tab-inactive"
         class="tab-btn border px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-[#F4E6EC] text-[#3B2638] border-[#FFF7E6] hover:bg-[#F4E6EC] hover:text-[#3B2638]"
       >
         Monthly KPI
@@ -601,8 +700,8 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
         type="button"
         id="navDirectoryBtn"
         data-tab="directoryTab"
-        data-active-cls="bg-[#B58DAF] text-white border-2 border-[#FFF7E6] shadow-xs hover:bg-[#9D7297]"
-        data-inactive-cls="bg-[#F4E6EC] text-[#3B2638] border-[#FFF7E6] hover:bg-[#F4E6EC] hover:text-[#3B2638]"
+        data-active-cls="oh-tab-active"
+        data-inactive-cls="oh-tab-inactive"
         class="tab-btn border px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-[#F4E6EC] text-[#3B2638] border-[#FFF7E6] hover:bg-[#F4E6EC] hover:text-[#3B2638]"
       >
         Staff Directory
@@ -613,8 +712,8 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
         type="button"
         id="navProbationBtn"
         data-tab="probationTab"
-        data-active-cls="bg-[#D9A7A7] text-[#3B2638] border-2 border-[#FFF7E6] shadow-xs hover:bg-[#C98E8E]"
-        data-inactive-cls="bg-[#F4E6EC] text-[#3B2638] border-[#FFF7E6] hover:bg-[#F4E6EC] hover:text-[#3B2638]"
+        data-active-cls="oh-tab-active"
+        data-inactive-cls="oh-tab-inactive"
         class="tab-btn hidden border px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-[#F4E6EC] text-[#3B2638] border-[#FFF7E6] hover:bg-[#F4E6EC] hover:text-[#3B2638]"
       >
         Intern &amp; Probation Tracker <span id="probationCountBadge" class="ml-1 px-1.5 py-0.2 text-[11px] font-black rounded-full bg-white text-[#3B2638] border border-[#D9A7A7]">0</span>
@@ -625,8 +724,8 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
         type="button"
         id="navAddEmployeeBtn"
         data-tab="addEmployeeTab"
-        data-active-cls="bg-[#D9A7A7] text-[#3B2638] border-2 border-[#FFF7E6] shadow-xs hover:bg-[#C98E8E]"
-        data-inactive-cls="bg-[#F4E6EC] text-[#3B2638] border-[#FFF7E6] hover:bg-[#F4E6EC] hover:text-[#3B2638]"
+        data-active-cls="oh-tab-active"
+        data-inactive-cls="oh-tab-inactive"
         class="tab-btn hidden border px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-[#F4E6EC] text-[#3B2638] border-[#FFF7E6] hover:bg-[#F4E6EC] hover:text-[#3B2638]"
       >
         + Onboard New Employee
@@ -637,8 +736,8 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
         type="button"
         id="navPlannerBtn"
         data-tab="plannerTab"
-        data-active-cls="bg-[#B58DAF] text-white border-2 border-[#FFF7E6] shadow-xs hover:bg-[#9D7297]"
-        data-inactive-cls="bg-[#F4E6EC] text-[#3B2638] border-[#FFF7E6] hover:bg-[#F4E6EC] hover:text-[#3B2638]"
+        data-active-cls="oh-tab-active"
+        data-inactive-cls="oh-tab-inactive"
         class="tab-btn border px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-[#F4E6EC] text-[#3B2638] border-[#FFF7E6] hover:bg-[#F4E6EC] hover:text-[#3B2638]"
       >
         Company Live Leave Planner
@@ -649,8 +748,8 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
         type="button"
         id="navLeaveBtn"
         data-tab="leaveTab"
-        data-active-cls="bg-[#B58DAF] text-white border-2 border-[#FFF7E6] shadow-xs hover:bg-[#9D7297]"
-        data-inactive-cls="bg-[#F4E6EC] text-[#3B2638] border-[#FFF7E6] hover:bg-[#F4E6EC] hover:text-[#3B2638]"
+        data-active-cls="oh-tab-active"
+        data-inactive-cls="oh-tab-inactive"
         class="tab-btn border px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-[#F4E6EC] text-[#3B2638] border-[#FFF7E6] hover:bg-[#F4E6EC] hover:text-[#3B2638]"
       >
         Leave Application <span id="pendingLeaveCountBadge" class="hidden ml-1 px-1.5 py-0.2 text-[11px] font-black rounded-full bg-rose-600 text-white">0</span>
@@ -769,6 +868,45 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
         </div>
       </div>
 
+      <!-- HR ADMIN ONLY: MONTHLY INCENTIVE PAYOUT REGISTER -->
+      <section id="adminIncentivePanel" class="hidden rounded-2xl border p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold">Monthly Incentive Payout</h3>
+            <p class="text-xs">Record actual incentive payments made through payroll. This is separate from each employee's confirmed monthly incentive.</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[10px] font-bold uppercase tracking-wide">Total Paid This Month</p>
+            <p id="incentiveMonthTotal" class="text-2xl font-extrabold tabular-nums">RM 0.00</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div><label for="incentivePayrollMonth" class="block text-xs font-bold mb-1">Payroll Month</label><input id="incentivePayrollMonth" type="month" class="w-full rounded-lg border px-3 py-2 text-sm" /></div>
+          <div><label for="incentivePaymentEmployee" class="block text-xs font-bold mb-1">Employee</label><select id="incentivePaymentEmployee" class="w-full rounded-lg border px-3 py-2 text-sm"><option value="">Select employee</option></select></div>
+          <div><label for="incentivePaymentAmount" class="block text-xs font-bold mb-1">Actual Incentive Paid (RM)</label><input id="incentivePaymentAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 500" class="w-full rounded-lg border px-3 py-2 text-sm" /></div>
+          <div><label for="incentivePaymentDate" class="block text-xs font-bold mb-1">Payment Date</label><input id="incentivePaymentDate" type="date" class="w-full rounded-lg border px-3 py-2 text-sm" /></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p id="incentiveRegisterFeedback" class="text-xs" role="status">Payments are stored in the employee's Admin-only compensation vault.</p>
+          <button id="saveIncentivePaymentBtn" type="button" class="rounded-lg px-4 py-2 text-xs font-extrabold text-white">+ Record Incentive Payment</button>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+          <div class="rounded-xl p-3">
+            <h4 class="text-xs font-extrabold mb-2">Company Breakdown</h4>
+            <div id="incentiveCompanyBreakdown" class="space-y-2 text-xs"><p>No payments recorded for this month.</p></div>
+          </div>
+          <div class="lg:col-span-2 rounded-xl p-3 min-w-0">
+            <h4 class="text-xs font-extrabold mb-2">Payment Records</h4>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead><tr><th class="py-2 px-2">Employee</th><th class="py-2 px-2">Company</th><th class="py-2 px-2">Paid Date</th><th class="py-2 px-2 text-right">Amount (RM)</th><th class="py-2 px-2 text-right">Action</th></tr></thead>
+                <tbody id="incentivePaymentRows"><tr><td colspan="5" class="py-3 text-center">No payments recorded for this month.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Middle Charts Row -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div class="lg:col-span-2 bg-[#E3C5D5] rounded-2xl shadow-sm border-2 border-[#FFF7E6] p-4 flex flex-col justify-between shadow-xs">
@@ -811,12 +949,12 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
 
       <!-- Bottom Action Row -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div class="bg-[#E3C5D5] rounded-2xl shadow-sm border-2 border-[#FFF7E6] p-4 shadow-xs">
+        <div id="dashAnnouncementsLegacyCard" class="bg-[#E3C5D5] rounded-2xl shadow-sm border-2 border-[#FFF7E6] p-4 shadow-xs">
           <div class="flex items-center justify-between mb-2.5">
             <h3 class="text-sm font-extrabold text-[#3B2638]">Company Announcements</h3>
             <span class="text-[11px] font-bold text-[#6D4368]">Notice Board</span>
           </div>
-          <div id="dashAnnouncementsList" class="space-y-2.5 text-xs">
+          <div id="dashAnnouncementsLegacyList" class="space-y-2.5 text-xs">
             <p class="text-slate-600 font-medium">No announcements posted yet.</p>
           </div>
         </div>
@@ -1909,7 +2047,8 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
               <p class="text-xs font-medium text-slate-700 mt-0.5">Record promotions, role upgrades (e.g. Executive &rarr; Manager), or entity/department transfers with effective dates.</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+<p class="text-[11px] font-semibold text-slate-600 mb-2">Promotion / transfer details are included in the single Save Changes action below when an Effective Date is entered.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
               <div>
                 <label class="block font-bold text-[#3B2638] mb-1">Effective Date <span class="text-rose-600">*</span></label>
                 <input type="text" readonly id="promoEffectiveDate" placeholder="dd-mmm-yyyy" class="date-picker-input cursor-pointer w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-[#3B2638] font-semibold" />
@@ -1961,9 +2100,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
                 <input type="text" id="promoRemarks" placeholder="Promotion / transfer notes..." class="force-sentence w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-[#3B2638]" />
               </div>
               <div>
-                <button type="button" id="recordPromotionBtn" class="w-full bg-[#B58DAF] hover:bg-[#9D7297] text-white font-extrabold py-1.5 px-3 rounded-xl transition">
-                  + Record Promotion
-                </button>
+                <button type="button" id="recordPromotionBtn" class="hidden" disabled aria-hidden="true" tabindex="-1">Legacy promotion save disabled</button>
               </div>
             </div>
 
@@ -1982,9 +2119,8 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
               <input type="text" readonly id="probNewEndDate" placeholder="New End Date (dd-mmm-yyyy)" class="date-picker-input cursor-pointer px-3 py-1.5 bg-white border border-[#D9A7A7] rounded-xl text-xs font-semibold text-[#3B2638]" />
               <input type="text" id="probActionRemarks" placeholder="Reason / remarks..." class="force-sentence px-3 py-1.5 bg-white border border-[#D9A7A7] rounded-xl text-xs text-[#3B2638]" />
             </div>
-            <button type="button" id="saveProbActionBtn" class="mt-2.5 bg-[#D9A7A7] hover:bg-[#C98E8E] text-[#3B2638] text-xs font-extrabold px-4 py-1.5 rounded-xl border border-[#D9A7A7]">
-              Update Status &amp; Save Log
-            </button>
+            <label class="mt-2 inline-flex items-center gap-2 text-[11px] font-semibold"><input id="probActionApply" type="checkbox" class="h-4 w-4 rounded border-slate-300" /> Apply this status action when I click Save Changes</label>
+            <button type="button" id="saveProbActionBtn" class="hidden" disabled aria-hidden="true" tabindex="-1">Legacy status save disabled</button>
           </div>
 
           <!-- Core Compensation, Confirmed Incentive & Drive Link -->
@@ -2016,9 +2152,8 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
                 <input type="url" id="vaultDriveLink" placeholder="https://drive.google.com/..." class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-[#3B2638]" />
               </div>
             </div>
-            <button type="button" id="saveCoreVaultBtn" class="bg-[#B58DAF] hover:bg-[#9D7297] text-white text-xs font-extrabold px-4 py-1.5 rounded-xl">
-              Save Basic Salary, Incentive &amp; Drive Link
-            </button>
+            <p class="text-[11px] font-semibold text-slate-600">Basic Salary, Incentive and Drive Link are saved together using the single <strong>Save Changes</strong> button at the bottom of this window.</p>
+            <button type="button" id="saveCoreVaultBtn" class="hidden" disabled aria-hidden="true" tabindex="-1">Legacy save disabled</button>
 
             <!-- 1. Salary Increment Ledger -->
             <div class="pt-3.5 border-t border-[#FFF7E6]">
@@ -2185,7 +2320,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAuth, setPersistence, inMemoryPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, EmailAuthProvider, reauthenticateWithCredential, updatePassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, deleteDoc, collection, getDocs, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, deleteDoc, collection, getDocs, query, where, orderBy, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDFtUhpv9nfkeE0s7jLIDuCBNXFrFDmtO0",
@@ -2209,8 +2344,9 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
       if (!auth.currentUser) return;
       idleLockTimer = setTimeout(async () => {
         if (auth.currentUser) {
+          clearLoginCredentials();
           await signOut(auth);
-          showToast("Screen locked automatically after 10 minutes of inactivity. Please sign in again.", true, "Session Locked");
+          showToast("Screen locked automatically after 10 minutes of inactivity. Login ID and Password have been cleared. Please sign in again.", true, "Session Locked");
         }
       }, IDLE_LOCK_MS);
     }
@@ -3034,6 +3170,15 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
     const loginError = document.getElementById("loginError");
     const loginBtn = document.getElementById("loginBtn");
 
+    function clearLoginCredentials() {
+      const idField = document.getElementById("loginIdInput");
+      const passwordField = document.getElementById("passwordInput");
+      if (idField) { idField.value = ""; idField.setAttribute("value", ""); }
+      if (passwordField) { passwordField.value = ""; passwordField.setAttribute("value", ""); }
+      const form = document.getElementById("loginForm");
+      if (form) form.reset();
+    }
+
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       loginError.classList.add("hidden");
@@ -3047,6 +3192,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
       try {
         await signInWithEmailAndPassword(auth, authEmail, password);
       } catch (err) {
+        document.getElementById("passwordInput").value = "";
         loginError.textContent = `Sign in failed (${err.code}). Please verify your Login ID and Password.`;
         loginError.classList.remove("hidden");
       } finally {
@@ -3055,7 +3201,11 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
       }
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      clearLoginCredentials();
+      try { await signOut(auth); }
+      catch (err) { showToast(`Sign out failed: ${err.message}`, true); }
+    });
 
     document.getElementById("openForgotIdBtn").addEventListener("click", () => {
       document.getElementById("recoveryTypeInput").value = "Forgot Login ID";
@@ -3154,11 +3304,14 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
 
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
+        if (idleLockTimer) { clearTimeout(idleLockTimer); idleLockTimer = null; }
+        clearLoginCredentials();
         appView.classList.add("hidden");
         loginView.classList.remove("hidden");
         return;
       }
 
+      clearLoginCredentials();
       try {
         const snap = await getDoc(doc(db, "employees", user.uid));
         if (!snap.exists()) {
@@ -3826,6 +3979,10 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
         document.getElementById("promoNewDept").value = deptVal;
         document.getElementById("promoNewJobTitle").value = jobTitleVal;
         document.getElementById("promoNewRole").value = emp.role || "employee";
+        document.getElementById("promoEffectiveDate").value = "";
+        document.getElementById("promoSalaryAdd").value = "";
+        document.getElementById("promoRemarks").value = "";
+        document.getElementById("probActionApply").checked = false;
         renderPromotionHistory(emp);
 
         const incTag = document.getElementById("vaultIncentiveStatusTag");
@@ -3873,12 +4030,11 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
       empModal.classList.remove("hidden");
     }
 
-    // ==================== SAVE PROFILE CHANGES (VALIDATE ALL MANDATORY + AUTO-CLOSE + CENTER GREEN BANNER) ====================
+    // ==================== SAVE ALL EDIT-MODAL CHANGES WITH ONE ATOMIC SAVE ====================
     document.getElementById("saveProfileEditBtn").addEventListener("click", async () => {
       if (!selectedEmpUid) return;
       const emp = allEmployees.find((e) => e.uid === selectedEmpUid);
       if (!emp) return;
-
       showModalInlineError("");
 
       const empIdVal = document.getElementById("editEmpId").value.trim().toUpperCase();
@@ -3893,43 +4049,36 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
       const ec1NameVal = document.getElementById("editEc1Name").value.trim().toUpperCase();
       const ec1PhoneVal = document.getElementById("editEc1Phone").value.trim();
 
-      if (!empIdVal || !fullNameVal || !displayNameVal) {
-        showModalInlineError("Login ID, Full Legal Name, and Preferred Name are mandatory.");
-        return;
-      }
-      if (nationality === "Malaysian" && !nricVal) {
-        showModalInlineError("NRIC Number is mandatory for Malaysian employees.");
-        return;
-      }
-      if (nationality !== "Malaysian" && !passportVal) {
-        showModalInlineError("Passport Number is mandatory for non-Malaysian employees.");
-        return;
-      }
+      if (!empIdVal || !fullNameVal || !displayNameVal) { showModalInlineError("Login ID, Full Legal Name, and Preferred Name are mandatory."); return; }
+      if (nationality === "Malaysian" && !nricVal) { showModalInlineError("NRIC Number is mandatory for Malaysian employees."); return; }
+      if (nationality !== "Malaysian" && !passportVal) { showModalInlineError("Passport Number is mandatory for non-Malaysian employees."); return; }
       const phoneErr = validateMobileByNationality(phone, nationality);
       if (phoneErr) { showModalInlineError(phoneErr); return; }
-
       if (!residentialAddress) { showModalInlineError("Residential Address is mandatory."); return; }
       const addrErr = validateAddressPostcode(residentialAddress, nationality);
       if (addrErr) { showModalInlineError(addrErr); return; }
-
       if (!joinDateVal) { showModalInlineError("Join Date is mandatory."); return; }
       if (!ec1NameVal || !ec1PhoneVal) { showModalInlineError("Emergency Contact 1 Name and Phone Number are mandatory."); return; }
 
       const editBfNum = parseFloat(String(document.getElementById("editLeaveBroughtForward").value || "").replace(/[^0-9.]/g, "")) || 0;
-      if (editBfNum > 5) {
-        showModalInlineError("Brought Forward (B/F) Annual Leave cannot exceed 5 Days.");
-        return;
-      }
-      if (document.getElementById("editGender").value === "Male") {
-        document.getElementById("editLeaveMaternity").value = "";
-      } else {
-        document.getElementById("editLeavePaternity").value = "";
+      if (editBfNum > 5) { showModalInlineError("Brought Forward (B/F) Annual Leave cannot exceed 5 Days."); return; }
+      if (document.getElementById("editGender").value === "Male") document.getElementById("editLeaveMaternity").value = "";
+      else document.getElementById("editLeavePaternity").value = "";
+
+      const isAdmin = currentUserProfile && currentUserProfile.role === "hr_admin";
+      const basicSalary = document.getElementById("vaultBasicSalary").value.trim();
+      const monthlyIncentive = document.getElementById("vaultMonthlyIncentive").value.trim();
+      const driveLink = document.getElementById("vaultDriveLink").value.trim();
+      if (isAdmin && basicSalary !== "" && (!Number.isFinite(Number(basicSalary)) || Number(basicSalary) < 0)) { showModalInlineError("Current Basic Salary must be a valid non-negative amount."); return; }
+      if (isAdmin && monthlyIncentive !== "" && (!Number.isFinite(Number(monthlyIncentive)) || Number(monthlyIncentive) < 0)) { showModalInlineError("Confirmed Monthly Incentive must be a valid non-negative amount."); return; }
+      if (isAdmin && driveLink) {
+        try { const parsed = new URL(driveLink); if (parsed.protocol !== "https:") throw new Error("HTTPS required"); }
+        catch (_) { showModalInlineError("Google Drive Folder Link must be a valid HTTPS URL."); return; }
       }
 
       const saveBtn = document.getElementById("saveProfileEditBtn");
       saveBtn.disabled = true;
-      saveBtn.textContent = "Saving...";
-
+      saveBtn.textContent = "Saving All Changes...";
       const updates = {};
       const updatedHistory = { ...(emp.fieldHistory || {}) };
       const timestamp = formatNowTimestamp();
@@ -3939,7 +4088,6 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
         let newVal = document.getElementById(elId).value.trim();
         if (fieldKey === "companyEntity") newVal = normalizeCompanyFullUpper(newVal);
         if (fieldKey.startsWith("leave") && newVal) newVal = formatLeaveDaysDisplay(newVal);
-
         let oldVal = String(emp[fieldKey] ?? "").trim();
         if (fieldKey === "companyEntity") oldVal = normalizeCompanyFullUpper(oldVal);
         if (fieldKey === "displayName" && !oldVal) oldVal = getPreferredNameOnly(emp);
@@ -3947,48 +4095,218 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
         if (fieldKey === "department") oldVal = toTitleCaseClean(emp.department || "");
         if (fieldKey === "office") oldVal = toTitleCaseClean(emp.office || "Serdang");
         if (fieldKey === "nationality" && !oldVal) oldVal = "Malaysian";
-        if (fieldKey === "joinDate" || fieldKey === "probationEndDate" || fieldKey === "dob") {
-          oldVal = oldVal ? formatDisplayDate(oldVal) : "";
-        }
+        if (fieldKey === "joinDate" || fieldKey === "probationEndDate" || fieldKey === "dob") oldVal = oldVal ? formatDisplayDate(oldVal) : "";
         if (fieldKey.startsWith("leave") && oldVal) oldVal = formatLeaveDaysDisplay(oldVal);
-
         if (newVal !== oldVal) {
           updates[fieldKey] = newVal;
-          updatedHistory[fieldKey] = {
-            prevValue: oldVal,
-            editedAt: timestamp,
-            editedBy: currentUserProfile.fullName
-          };
+          updatedHistory[fieldKey] = { prevValue: oldVal, editedAt: timestamp, editedBy: currentUserProfile.fullName };
           changeCount++;
         }
       });
 
-      if (changeCount === 0) {
+      let promotionLogSummary = "";
+      let probationLogSummary = "";
+      if (isAdmin) {
+        const promoEffectiveDate = document.getElementById("promoEffectiveDate").value.trim();
+        const promoJobTitle = toTitleCaseClean(document.getElementById("promoNewJobTitle").value);
+        const promoRole = document.getElementById("promoNewRole").value;
+        const promoCompany = normalizeCompanyFullUpper(document.getElementById("promoNewCompany").value);
+        const promoOffice = toTitleCaseClean(document.getElementById("promoNewOffice").value);
+        const promoDepartment = toTitleCaseClean(document.getElementById("promoNewDept").value);
+        const promoSalaryRaw = document.getElementById("promoSalaryAdd").value.trim();
+        const promoSalaryAdd = promoSalaryRaw ? Number(promoSalaryRaw) : 0;
+        const promoRemarks = document.getElementById("promoRemarks").value.trim();
+        const promoChanged = !!(promoEffectiveDate || promoSalaryRaw || promoRemarks) ||
+          promoJobTitle !== toTitleCaseClean(emp.jobTitle || emp.position || "") ||
+          promoRole !== (emp.role || "employee") ||
+          promoCompany !== normalizeCompanyFullUpper(emp.companyEntity || "ATLAS MARKING SDN BHD") ||
+          promoOffice !== toTitleCaseClean(emp.office || "Serdang") ||
+          promoDepartment !== toTitleCaseClean(emp.department || "");
+        if (promoChanged) {
+          if (!promoEffectiveDate) { showModalInlineError("Enter an Effective Date to save the promotion / transfer details."); return; }
+          if (!promoJobTitle || !promoCompany || !promoOffice || !promoDepartment) { showModalInlineError("Complete the new job title, company, office and department before saving the promotion / transfer."); return; }
+          if (promoSalaryRaw && (!Number.isFinite(promoSalaryAdd) || promoSalaryAdd < 0)) { showModalInlineError("Promotion salary adjustment must be a valid non-negative amount."); return; }
+          const addPromotionProfileUpdate = (fieldKey, newValue) => {
+            const oldValue = String(emp[fieldKey] ?? "").trim();
+            if (String(newValue) !== oldValue) {
+              updates[fieldKey] = newValue;
+              updatedHistory[fieldKey] = { prevValue: oldValue, editedAt: timestamp, editedBy: currentUserProfile.fullName };
+              changeCount++;
+            }
+          };
+          addPromotionProfileUpdate("jobTitle", promoJobTitle);
+          addPromotionProfileUpdate("role", promoRole);
+          addPromotionProfileUpdate("companyEntity", promoCompany);
+          addPromotionProfileUpdate("office", promoOffice);
+          addPromotionProfileUpdate("department", promoDepartment);
+          const promotions = [...(emp.promotions || [])];
+          promotions.push({ effectiveDate: promoEffectiveDate, movementType: document.getElementById("promoMovementType").value, jobTitle: promoJobTitle, role: promoRole, companyEntity: promoCompany, office: promoOffice, department: promoDepartment, salaryAdd: promoSalaryAdd, remarks: promoRemarks });
+          updates.promotions = promotions;
+          changeCount++;
+          promotionLogSummary = `Promotion / transfer: ${promoEffectiveDate} • ${promoCompany} (${promoOffice}) • ${promoDepartment} • ${promoJobTitle}${promoSalaryAdd > 0 ? ` (+RM ${promoSalaryAdd.toFixed(2)})` : ""}`;
+        }
+
+        if (document.getElementById("probActionApply").checked) {
+          const actionType = document.getElementById("probActionType").value;
+          const newEndDate = document.getElementById("probNewEndDate").value.trim();
+          const remarks = document.getElementById("probActionRemarks").value.trim();
+          const addProbationProfileUpdate = (fieldKey, newValue) => {
+            const oldValue = String(emp[fieldKey] ?? "").trim();
+            if (String(newValue) !== oldValue) {
+              updates[fieldKey] = newValue;
+              updatedHistory[fieldKey] = { prevValue: oldValue, editedAt: timestamp, editedBy: currentUserProfile.fullName };
+              changeCount++;
+            }
+          };
+          if (actionType === "Confirmed / Permanent") {
+            const beforeActionCount = changeCount;
+            addProbationProfileUpdate("status", "Confirmed / Permanent");
+            if (changeCount === beforeActionCount) { updates.status = "Confirmed / Permanent"; changeCount++; }
+          } else if (actionType === "Extended") {
+            if (!newEndDate) { showModalInlineError("Select the new end date before saving an extension."); return; }
+            addProbationProfileUpdate("probationEndDate", newEndDate);
+            if (!updates.probationEndDate) { updates.probationEndDate = newEndDate; changeCount++; }
+          } else if (actionType === "Resigned") {
+            const beforeActionCount = changeCount;
+            addProbationProfileUpdate("status", "Resigned");
+            if (changeCount === beforeActionCount) { updates.status = "Resigned"; changeCount++; }
+          }
+          probationLogSummary = `Status action: ${actionType}${newEndDate ? ` • End date: ${newEndDate}` : ""}${remarks ? ` • ${remarks}` : ""}`;
+        }
+      }
+
+      const vaultUpdates = {};
+      const normalizedVaultValues = {
+        basicSalary: basicSalary,
+        monthlyIncentive: monthlyIncentive,
+        driveLink: driveLink
+      };
+      let vaultChangeCount = 0;
+      const pendingVaultDraftFields = [];
+      if (isAdmin) {
+        // Include any partially completed Vault ledger form in the same bottom Save Changes action.
+        const incDate = document.getElementById("incEffectiveDate").value.trim();
+        const incAmountRaw = document.getElementById("incAddAmount").value.trim();
+        if (incDate || incAmountRaw) {
+          const incAmount = Number(incAmountRaw);
+          if (!incDate || !Number.isFinite(incAmount) || incAmount <= 0) { showModalInlineError("For a salary increment, enter both the effective date and a valid positive amount before saving."); return; }
+          const increments = [...(currentVaultData.increments || [])];
+          if (increments.length >= 50) { showModalInlineError("Maximum 50 salary increment records reached."); return; }
+          const baseSalary = Number(basicSalary || currentVaultData.basicSalary || 0);
+          const newTotal = baseSalary + incAmount;
+          increments.push({ effectiveDate: incDate, addAmount: incAmount, newTotal });
+          vaultUpdates.increments = increments;
+          normalizedVaultValues.basicSalary = String(newTotal);
+          pendingVaultDraftFields.push("incEffectiveDate", "incAddAmount");
+          vaultChangeCount++;
+        }
+
+        const bonusDate = document.getElementById("bonusDate").value.trim();
+        const bonusAmountRaw = document.getElementById("bonusAmount").value.trim();
+        const bonusReceipt = document.getElementById("bonusReceipt").value.trim().toUpperCase();
+        if (bonusDate || bonusAmountRaw || bonusReceipt) {
+          const amount = Number(bonusAmountRaw);
+          if (!bonusDate || !Number.isFinite(amount) || amount <= 0) { showModalInlineError("For a bonus entry, enter both the date and a valid positive amount before saving."); return; }
+          const bonuses = [...(currentVaultData.bonuses || [])];
+          if (bonuses.length >= 50) { showModalInlineError("Maximum 50 bonus records reached."); return; }
+          bonuses.push({ date: bonusDate, amount, method: document.getElementById("bonusMethod").value, receiptNo: bonusReceipt });
+          vaultUpdates.bonuses = bonuses;
+          pendingVaultDraftFields.push("bonusDate", "bonusAmount", "bonusReceipt");
+          vaultChangeCount++;
+        }
+
+        const angPaoDate = document.getElementById("angPaoDate").value.trim();
+        const angPaoAmountRaw = document.getElementById("angPaoAmount").value.trim();
+        const angPaoReceipt = document.getElementById("angPaoReceipt").value.trim().toUpperCase();
+        if (angPaoDate || angPaoAmountRaw || angPaoReceipt) {
+          const amount = Number(angPaoAmountRaw);
+          if (!angPaoDate || !Number.isFinite(amount) || amount <= 0) { showModalInlineError("For an Ang Pao entry, enter both the date and a valid positive amount before saving."); return; }
+          const angPaos = [...(currentVaultData.angPaos || [])];
+          if (angPaos.length >= 50) { showModalInlineError("Maximum 50 Ang Pao records reached."); return; }
+          angPaos.push({ date: angPaoDate, amount, method: document.getElementById("angPaoMethod").value, receiptNo: angPaoReceipt });
+          vaultUpdates.angPaos = angPaos;
+          pendingVaultDraftFields.push("angPaoDate", "angPaoAmount", "angPaoReceipt");
+          vaultChangeCount++;
+        }
+
+        const deviceTitle = document.getElementById("devTitle").value.trim();
+        const deviceAmountRaw = document.getElementById("devAmount").value.trim();
+        const deviceStartDate = document.getElementById("devStartDate").value.trim();
+        if (deviceTitle || deviceAmountRaw || deviceStartDate) {
+          const amount = Number(deviceAmountRaw);
+          const months = parseInt(document.getElementById("devMonths").value, 10) || 24;
+          if (!deviceTitle || !deviceStartDate || !Number.isFinite(amount) || amount <= 0 || months <= 0) { showModalInlineError("For a device allowance, enter the title, a valid positive amount, and the start date before saving."); return; }
+          const devices = [...(currentVaultData.devices || [])];
+          devices.push({ title: deviceTitle, amount, months, startDate: deviceStartDate });
+          vaultUpdates.devices = devices;
+          pendingVaultDraftFields.push("devTitle", "devAmount", "devStartDate");
+          vaultChangeCount++;
+        }
+
+        if (promotionLogSummary) {
+          const promoSalaryAdd = Number(document.getElementById("promoSalaryAdd").value || 0);
+          if (promoSalaryAdd > 0) {
+            const increments = [...(vaultUpdates.increments || currentVaultData.increments || [])];
+            if (increments.length >= 50) { showModalInlineError("Maximum 50 salary increment records reached."); return; }
+            const previousTotal = Number(normalizedVaultValues.basicSalary || currentVaultData.basicSalary || 0);
+            const newTotal = previousTotal + promoSalaryAdd;
+            increments.push({ effectiveDate: document.getElementById("promoEffectiveDate").value.trim(), addAmount: promoSalaryAdd, newTotal, source: "Promotion / Transfer" });
+            vaultUpdates.increments = increments;
+            normalizedVaultValues.basicSalary = String(newTotal);
+            vaultChangeCount++;
+          }
+        }
+        Object.entries(normalizedVaultValues).forEach(([key, value]) => {
+          const oldValue = String(currentVaultData[key] ?? "").trim();
+          if (value !== oldValue) { vaultUpdates[key] = value; vaultChangeCount++; }
+        });
+      }
+
+      if (changeCount === 0 && vaultChangeCount === 0) {
         saveBtn.disabled = false;
         saveBtn.textContent = "Save Changes";
         empModal.classList.add("hidden");
-        showToast("Profile verified (no field changes were made).");
+        showToast("No Changes Detected. The employee record is already up to date.");
         return;
       }
 
-      updates.fieldHistory = updatedHistory;
-
+      if (changeCount > 0) updates.fieldHistory = updatedHistory;
       try {
-        await updateDoc(doc(db, "employees", selectedEmpUid), updates);
-        await addDoc(collection(db, "employees", selectedEmpUid, "logs"), {
-          action: "Employee Profile Updated",
-          remarks: `Updated ${changeCount} field(s)`,
+        const batch = writeBatch(db);
+        if (changeCount > 0) batch.update(doc(db, "employees", selectedEmpUid), updates);
+        if (vaultChangeCount > 0) {
+          batch.set(doc(db, "employees", selectedEmpUid, "vault", "compensation"), {
+            ...vaultUpdates,
+            updatedBy: currentUserProfile.fullName,
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+        }
+        const logRef = doc(collection(db, "employees", selectedEmpUid, "logs"));
+        const remarks = [
+          changeCount ? `Updated ${changeCount} profile field(s)` : "No profile field changes",
+          vaultChangeCount ? `Updated confidential compensation field(s): ${Object.keys(vaultUpdates).join(", ")}` : "No compensation changes",
+          promotionLogSummary,
+          probationLogSummary
+        ].filter(Boolean).join("; ");
+        batch.set(logRef, {
+          action: "Employee Record Updated",
+          remarks,
           createdBy: currentUserProfile.fullName,
           createdAt: serverTimestamp(),
           displayTime: timestamp
         });
+        await batch.commit();
 
+        currentVaultData = { ...currentVaultData, ...vaultUpdates };
+        document.getElementById("probActionApply").checked = false;
+        pendingVaultDraftFields.forEach((id) => { const field = document.getElementById(id); if (field) field.value = ""; });
+        if (pendingVaultDraftFields.includes("devTitle")) document.getElementById("devMonths").value = "24";
         await loadEmployees();
         renderDashboard();
         empModal.classList.add("hidden");
-        showToast(`Saved ${changeCount} change(s) for ${fullNameVal}.`);
+        showToast(`All changes saved successfully for ${fullNameVal}. Profile fields: ${changeCount}; confidential fields: ${vaultChangeCount}.`);
       } catch (err) {
-        showModalInlineError(`Database save error: ${err.message}`);
+        showModalInlineError(`Nothing was confirmed as saved. The combined save failed: ${err.message}. Your edits are still open; please retry or contact the system administrator.`);
       } finally {
         saveBtn.disabled = false;
         saveBtn.textContent = "Save Changes";
@@ -4112,97 +4430,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
       `).join("");
     }
 
-    document.getElementById("recordPromotionBtn").addEventListener("click", async () => {
-      if (!selectedEmpUid) return;
-      const emp = allEmployees.find((e) => e.uid === selectedEmpUid);
-      if (!emp) return;
-
-      const effectiveDate = document.getElementById("promoEffectiveDate").value.trim();
-      const movementType = document.getElementById("promoMovementType").value;
-      const jobTitle = toTitleCaseClean(document.getElementById("promoNewJobTitle").value);
-      const role = document.getElementById("promoNewRole").value;
-      const companyEntity = normalizeCompanyFullUpper(document.getElementById("promoNewCompany").value);
-      const office = toTitleCaseClean(document.getElementById("promoNewOffice").value);
-      const department = toTitleCaseClean(document.getElementById("promoNewDept").value);
-      const salaryAdd = parseFloat(document.getElementById("promoSalaryAdd").value) || 0;
-      const remarks = document.getElementById("promoRemarks").value.trim();
-
-      if (!effectiveDate) {
-        showModalInlineError("Please select an Effective Date for the promotion or transfer.");
-        return;
-      }
-
-      const promos = [...(emp.promotions || [])];
-      promos.push({ effectiveDate, movementType, jobTitle, role, companyEntity, office, department, salaryAdd, remarks });
-
-      try {
-        await updateDoc(doc(db, "employees", selectedEmpUid), {
-          jobTitle, role, companyEntity, office, department, promotions: promos
-        });
-
-        if (salaryAdd > 0) {
-          const increments = [...(currentVaultData.increments || [])];
-          const prevBase = increments.length > 0
-            ? Number(increments[increments.length - 1].newTotal)
-            : (parseFloat(document.getElementById("vaultBasicSalary").value) || 0);
-          const newTotal = prevBase + salaryAdd;
-          increments.push({ effectiveDate, addAmount: salaryAdd, newTotal });
-          await setDoc(doc(db, "employees", selectedEmpUid, "vault", "compensation"), {
-            increments,
-            basicSalary: String(newTotal)
-          }, { merge: true });
-        }
-
-        await addDoc(collection(db, "employees", selectedEmpUid, "logs"), {
-          action: `${movementType} (${effectiveDate})`,
-          remarks: `${companyEntity} (${office}) • ${department} • ${jobTitle}${salaryAdd > 0 ? ` (+RM ${salaryAdd.toFixed(2)})` : ""}`,
-          createdBy: currentUserProfile.fullName,
-          createdAt: serverTimestamp(),
-          displayTime: formatNowTimestamp()
-        });
-
-        document.getElementById("promoEffectiveDate").value = "";
-        document.getElementById("promoSalaryAdd").value = "";
-        document.getElementById("promoRemarks").value = "";
-
-        await loadEmployees();
-        renderDashboard();
-        await openEmployeeModal(selectedEmpUid);
-        showToast(`${movementType} recorded and profile updated!`);
-      } catch (err) {
-        showModalInlineError(`Error recording promotion: ${err.message}`);
-      }
-    });
-
-    document.getElementById("saveProbActionBtn").addEventListener("click", async () => {
-      if (!selectedEmpUid) return;
-      const actionType = document.getElementById("probActionType").value;
-      const newEndDate = document.getElementById("probNewEndDate").value.trim();
-      const remarks = document.getElementById("probActionRemarks").value.trim();
-
-      const updates = {};
-      if (actionType === "Confirmed / Permanent") updates.status = "Confirmed / Permanent";
-      else if (actionType === "Extended" && newEndDate) updates.probationEndDate = newEndDate;
-      else if (actionType === "Resigned") updates.status = "Resigned";
-
-      try {
-        await updateDoc(doc(db, "employees", selectedEmpUid), updates);
-        await addDoc(collection(db, "employees", selectedEmpUid, "logs"), {
-          action: `Status: ${actionType}`,
-          remarks: remarks || (newEndDate ? `New end date: ${newEndDate}` : "Updated by HR"),
-          createdBy: currentUserProfile.fullName,
-          createdAt: serverTimestamp(),
-          displayTime: formatNowTimestamp()
-        });
-
-        await loadEmployees();
-        renderDashboard();
-        await openEmployeeModal(selectedEmpUid);
-        showToast("Employment status updated.");
-      } catch (err) {
-        showModalInlineError(`Error updating status: ${err.message}`);
-      }
-    });
+    // Promotion and probation drafts are saved atomically by the single Save Changes handler.
 
     // ==================== VAULT LEDGERS RENDERING & CUMULATIVE INCREMENT SUM ====================
     function renderVaultLedgers(emp) {
@@ -4329,15 +4557,6 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
       await saveVaultDocument({ [arrayKey]: arr }, "HR Vault Entry Removed", `Removed item from ${arrayKey}`);
       showToast("Entry removed.");
     }
-
-    document.getElementById("saveCoreVaultBtn").addEventListener("click", async () => {
-      if (!selectedEmpUid) return;
-      const basicSalary = document.getElementById("vaultBasicSalary").value.trim();
-      const monthlyIncentive = document.getElementById("vaultMonthlyIncentive").value.trim();
-      const driveLink = document.getElementById("vaultDriveLink").value.trim();
-      await saveVaultDocument({ basicSalary, monthlyIncentive, driveLink }, "HR Vault Updated", "Updated basic salary, incentive, or Drive link");
-      showToast("Core HR Vault details saved.");
-    });
 
     document.getElementById("addIncrementBtn").addEventListener("click", async () => {
       const effectiveDate = document.getElementById("incEffectiveDate").value.trim();
@@ -5213,13 +5432,16 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
           recCard.classList.add("hidden");
         }
 
+        const pinnedBar = document.getElementById("globalAnnouncementBar");
         if (notices.length === 0) {
-          listEl.innerHTML = `<p class="text-slate-600 font-medium">No announcements posted yet.</p>`;
+          listEl.innerHTML = `<p class="font-medium">No announcements posted yet.</p>`;
           empListEl.innerHTML = `<p class="text-slate-600 font-medium">No company notices at the moment.</p>`;
+          if (pinnedBar) pinnedBar.classList.add("hidden");
           return;
         }
+        if (pinnedBar) pinnedBar.classList.remove("hidden");
 
-        const html = notices.slice(0, 4).map((a) => `
+        const html = notices.slice(0, 2).map((a) => `
           <div class="bg-white border border-slate-200 rounded-xl p-2.5">
             <div class="flex items-center justify-between gap-2">
               <strong class="text-[#3B2638] text-xs">${a.title}</strong>
@@ -5231,7 +5453,9 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
         listEl.innerHTML = html;
         empListEl.innerHTML = html;
       } catch (err) {
-        listEl.innerHTML = `<p class="text-slate-600 font-medium">No announcements posted yet.</p>`;
+        listEl.innerHTML = `<p class="text-slate-600 font-medium">Announcements could not be loaded.</p>`;
+        const pinnedBar = document.getElementById("globalAnnouncementBar");
+        if (pinnedBar) pinnedBar.classList.add("hidden");
       }
     }
 
@@ -5381,6 +5605,166 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
             <td class="py-2 px-2.5 font-bold ${l.status === "Approved" ? "text-emerald-700" : l.status === "Pending" ? "text-amber-700" : "text-rose-700"}">${l.status}</td>
             <td class="py-2 px-2.5 text-right text-slate-600">${l.actionBy || "-"}</td>
           </tr>`).join("");
+      }
+      await renderMonthlyIncentiveRegister();
+    }
+
+    // ==================== MONTHLY INCENTIVE PAYOUT REGISTER (HR ADMIN ONLY) ====================
+    let incentiveVaultCache = new Map();
+    let incentiveRegisterBound = false;
+
+    function escapeIncentiveText(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function currentPayrollMonth() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    async function renderMonthlyIncentiveRegister() {
+      const panel = document.getElementById("adminIncentivePanel");
+      if (!panel || !currentUserProfile || currentUserProfile.role !== "hr_admin") {
+        if (panel) panel.classList.add("hidden");
+        return;
+      }
+      panel.classList.remove("hidden");
+
+      const monthEl = document.getElementById("incentivePayrollMonth");
+      const employeeEl = document.getElementById("incentivePaymentEmployee");
+      if (!monthEl.value) monthEl.value = currentPayrollMonth();
+      if (!document.getElementById("incentivePaymentDate").value) {
+        document.getElementById("incentivePaymentDate").value = new Date().toISOString().slice(0, 10);
+      }
+
+      const selectedEmployee = employeeEl.value;
+      const eligible = [...allEmployees].filter((e) => e.status !== "Resigned").sort((a, b) => (a.fullName || "").localeCompare(b.fullName || ""));
+      employeeEl.innerHTML = `<option value="">Select employee</option>` + eligible.map((e) =>
+        `<option value="${escapeIncentiveText(e.uid)}">${escapeIncentiveText(e.fullName || e.empId)} (${escapeIncentiveText(e.empId || "-")})</option>`
+      ).join("");
+      if (eligible.some((e) => e.uid === selectedEmployee)) employeeEl.value = selectedEmployee;
+
+      if (!incentiveRegisterBound) {
+        monthEl.addEventListener("change", renderMonthlyIncentiveRegister);
+        employeeEl.addEventListener("change", async () => {
+          const uid = employeeEl.value;
+          if (!uid) return;
+          try {
+            let vault = incentiveVaultCache.get(uid);
+            if (!vault) {
+              const snap = await getDoc(doc(db, "employees", uid, "vault", "compensation"));
+              vault = snap.exists() ? snap.data() : {};
+              incentiveVaultCache.set(uid, vault);
+            }
+            const amountEl = document.getElementById("incentivePaymentAmount");
+            if (!amountEl.value && vault.monthlyIncentive) amountEl.value = vault.monthlyIncentive;
+          } catch (err) {
+            document.getElementById("incentiveRegisterFeedback").textContent = `Could not read employee incentive details: ${err.message}`;
+          }
+        });
+        document.getElementById("saveIncentivePaymentBtn").addEventListener("click", saveIncentivePayment);
+        incentiveRegisterBound = true;
+      }
+
+      const month = monthEl.value;
+      const rows = [];
+      incentiveVaultCache.clear();
+      try {
+        await Promise.all(allEmployees.map(async (employee) => {
+          try {
+            const snap = await getDoc(doc(db, "employees", employee.uid, "vault", "compensation"));
+            const vault = snap.exists() ? snap.data() : {};
+            incentiveVaultCache.set(employee.uid, vault);
+            (Array.isArray(vault.incentivePayments) ? vault.incentivePayments : []).forEach((payment, index) => {
+              if (payment.payrollMonth === month) rows.push({ ...payment, employeeUid: employee.uid, employeeName: employee.fullName || payment.employeeName || employee.empId, empId: employee.empId || payment.empId || "-", companyEntity: normalizeCompanyFullUpper(employee.companyEntity || payment.companyEntity || "") , _index: index });
+            });
+          } catch (err) {
+            // Keep rendering other employees; the register will show a visible partial-read warning below.
+            rows.push({ _readError: true, employeeName: employee.fullName || employee.empId || "Employee", error: err.message });
+          }
+        }));
+
+        rows.sort((a, b) => String(b.paymentDate || "").localeCompare(String(a.paymentDate || "")) || String(a.employeeName || "").localeCompare(String(b.employeeName || "")));
+        const paidRows = rows.filter((r) => !r._readError && r.status !== "Voided");
+        const total = paidRows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+        document.getElementById("incentiveMonthTotal").textContent = `RM ${total.toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+        const companyTotals = new Map();
+        paidRows.forEach((r) => companyTotals.set(r.companyEntity || "Unassigned", (companyTotals.get(r.companyEntity || "Unassigned") || 0) + (Number(r.amount) || 0)));
+        const breakdown = document.getElementById("incentiveCompanyBreakdown");
+        breakdown.innerHTML = companyTotals.size ? [...companyTotals.entries()].sort((a,b) => b[1]-a[1]).map(([company, amount]) => `
+          <div class="flex items-center justify-between gap-2 border-b pb-1.5"><span class="font-semibold">${escapeIncentiveText(company)}</span><strong class="tabular-nums">${amount.toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></div>
+        `).join("") : `<p>No payments recorded for this month.</p>`;
+
+        const tableBody = document.getElementById("incentivePaymentRows");
+        const visibleRows = rows.filter((r) => !r._readError);
+        const errorRows = rows.filter((r) => r._readError);
+        tableBody.innerHTML = visibleRows.length ? visibleRows.map((r) => `
+          <tr class="border-b"><td class="py-2 px-2"><strong>${escapeIncentiveText(r.employeeName)}</strong><span class="block text-[10px]">${escapeIncentiveText(r.empId)}</span></td><td class="py-2 px-2">${escapeIncentiveText(r.companyEntity || "-")}</td><td class="py-2 px-2">${escapeIncentiveText(r.paymentDate || "-")}</td><td class="py-2 px-2 text-right font-bold">${(Number(r.amount)||0).toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td><td class="py-2 px-2 text-right"><button type="button" class="incentive-void-btn rounded-md border px-2 py-1 text-[10px] font-bold" data-uid="${escapeIncentiveText(r.employeeUid)}" data-index="${r._index}">Void</button></td></tr>
+        `).join("") : `<tr><td colspan="5" class="py-3 text-center">No payments recorded for this month.</td></tr>`;
+        tableBody.querySelectorAll(".incentive-void-btn").forEach((button) => button.addEventListener("click", async () => {
+          if (!confirm("Mark this incentive payment as void? The audit record will be retained.")) return;
+          try {
+            const uid = button.dataset.uid;
+            const snap = await getDoc(doc(db, "employees", uid, "vault", "compensation"));
+            const vault = snap.exists() ? snap.data() : {};
+            const payments = Array.isArray(vault.incentivePayments) ? [...vault.incentivePayments] : [];
+            const index = Number(button.dataset.index);
+            if (!payments[index]) throw new Error("Payment record could not be found.");
+            payments[index] = { ...payments[index], status: "Voided", voidedAt: new Date().toISOString(), voidedBy: currentUserProfile.fullName || "HR Admin" };
+            await setDoc(doc(db, "employees", uid, "vault", "compensation"), { incentivePayments: payments, updatedBy: currentUserProfile.fullName, updatedAt: serverTimestamp() }, { merge: true });
+            showToast("Incentive payment marked as void. The audit record was retained.");
+            await renderMonthlyIncentiveRegister();
+          } catch (err) { showToast(`Could not void payment: ${err.message}`, true); }
+        }));
+
+        const feedback = document.getElementById("incentiveRegisterFeedback");
+        feedback.textContent = errorRows.length ? `${errorRows.length} employee compensation record(s) could not be read. Totals may be incomplete; check Firestore permissions.` : "Actual paid amounts are recorded separately from confirmed monthly incentive.";
+      } catch (err) {
+        document.getElementById("incentiveRegisterFeedback").textContent = `Unable to load incentive register: ${err.message}`;
+      }
+    }
+
+    async function saveIncentivePayment() {
+      if (!currentUserProfile || currentUserProfile.role !== "hr_admin") return;
+      const month = document.getElementById("incentivePayrollMonth").value;
+      const uid = document.getElementById("incentivePaymentEmployee").value;
+      const amount = Number(document.getElementById("incentivePaymentAmount").value);
+      const paymentDate = document.getElementById("incentivePaymentDate").value;
+      const button = document.getElementById("saveIncentivePaymentBtn");
+      if (!month || !uid || !paymentDate || !Number.isFinite(amount) || amount <= 0) {
+        showToast("Please select the payroll month and employee, enter a valid incentive amount, and choose the payment date.", true, "Incomplete Payment Details");
+        return;
+      }
+      const employee = allEmployees.find((e) => e.uid === uid);
+      if (!employee) { showToast("Selected employee could not be found. Refresh the employee list and try again.", true); return; }
+      button.disabled = true;
+      button.textContent = "Recording...";
+      try {
+        const ref = doc(db, "employees", uid, "vault", "compensation");
+        const snap = await getDoc(ref);
+        const vault = snap.exists() ? snap.data() : {};
+        const payments = Array.isArray(vault.incentivePayments) ? [...vault.incentivePayments] : [];
+        payments.push({
+          payrollMonth: month,
+          paymentDate,
+          amount: Number(amount.toFixed(2)),
+          status: "Paid",
+          employeeName: employee.fullName || employee.empId || "",
+          empId: employee.empId || "",
+          companyEntity: normalizeCompanyFullUpper(employee.companyEntity || ""),
+          recordedAt: new Date().toISOString(),
+          recordedBy: currentUserProfile.fullName || "HR Admin"
+        });
+        await setDoc(ref, { incentivePayments: payments, updatedBy: currentUserProfile.fullName, updatedAt: serverTimestamp() }, { merge: true });
+        document.getElementById("incentivePaymentAmount").value = "";
+        showToast(`Recorded RM ${amount.toFixed(2)} incentive payment for ${employee.fullName || employee.empId}.`);
+        await renderMonthlyIncentiveRegister();
+      } catch (err) {
+        showToast(`Incentive payment was not saved: ${err.message}`, true, "Save Failed");
+      } finally {
+        button.disabled = false;
+        button.textContent = "+ Record Incentive Payment";
       }
     }
 
@@ -5853,5 +6237,14 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#536A80; }
 })();
 </script>
 
+
+<script>
+window.addEventListener("pageshow", (event) => {
+  const idField = document.getElementById("loginIdInput");
+  const passwordField = document.getElementById("passwordInput");
+  if (idField) idField.value = "";
+  if (passwordField) passwordField.value = "";
+});
+</script>
 </body>
 </html>
