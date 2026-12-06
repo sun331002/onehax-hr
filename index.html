@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OneHax | HR Portal V3.10</title>
+  <title>OneHax | HR Portal V3.11</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -598,7 +598,7 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
 }
 </style>
 
-  <meta name="onehax-version" content="V3.10" />
+  <meta name="onehax-version" content="V3.11" />
 
 <style id="onehax-v3-4-weekend-column-contrast-fix">
 /* V3.4: make weekend columns visibly distinct from weekdays across the full planner grid.
@@ -913,6 +913,25 @@ html[data-theme="light"] #leavePlannerGridTable tbody > tr:hover > td.sticky:not
 #appView button:not(:disabled):not(.tab-btn):not(.theme-toggle)[class*="danger"]:hover {
   filter:brightness(.86) !important;
   box-shadow:0 3px 9px rgba(125,28,40,.20) !important;
+}
+</style>
+
+<style id="onehax-v3-11-planner-el-actions">
+/* V3.11 — actionable Leave Planner badges for HR / Manager roles. */
+.oh-leave-code-action {
+  cursor:pointer !important;
+  outline-offset:2px;
+  box-shadow:0 0 0 1px rgba(35,105,160,.35);
+}
+.oh-leave-code-action:hover {
+  filter:brightness(.88);
+  box-shadow:0 0 0 2px rgba(35,105,160,.65), 0 2px 5px rgba(0,0,0,.16);
+}
+.oh-leave-code-action:focus-visible {
+  outline:2px solid #60A5FA;
+}
+html[data-theme="dark"] .oh-leave-code-action {
+  box-shadow:0 0 0 1px rgba(147,197,253,.55);
 }
 </style>
 
@@ -5761,8 +5780,25 @@ html[data-theme="light"] #leavePlannerGridTable tbody > tr:hover > td.sticky:not
             const hoverTitle = (canSeePrivate || emp.uid === currentUserUid)
               ? `${match.leaveType} (${w}d): ${match.reason}`
               : `${match.leaveType} (${w}d)`;
+            const plannerAction = canSeePrivate
+              ? (match.leaveType === "AL" && !match.isElTagged
+                  ? "TAG_AS_EL"
+                  : (match.leaveType === "EL" && match.isElTagged && !match.isElTagReverted && match.originalLeaveTypeBeforeEL
+                      ? "UNDO_EL_TAG"
+                      : ""))
+              : "";
+            const actionHint = plannerAction === "TAG_AS_EL"
+              ? " • HR Admin: click to Tag as EL"
+              : plannerAction === "UNDO_EL_TAG"
+                ? " • HR Admin: click to Undo EL Tag"
+                : "";
             rowCells += `<td class="p-0.5 text-center border-l border-slate-200/70 ${cellBg}">
-              <span class="block w-full py-0.5 rounded-[3px] text-[8.5px] font-extrabold leading-none ${cellStyle} oh-leave-code" data-leave-tooltip="${escapeIncentiveText(hoverTitle)}" tabindex="0" aria-label="${escapeIncentiveText(hoverTitle)}">${code}</span>
+              <span class="block w-full py-0.5 rounded-[3px] text-[8.5px] font-extrabold leading-none ${cellStyle} oh-leave-code ${plannerAction ? "oh-leave-code-action" : ""}"
+                data-leave-tooltip="${escapeIncentiveText(hoverTitle + actionHint)}"
+                ${plannerAction ? `data-leave-id="${escapeIncentiveText(match.id)}" data-leave-action="${plannerAction}"` : ""}
+                tabindex="0"
+                ${plannerAction ? 'role="button"' : ""}
+                aria-label="${escapeIncentiveText(hoverTitle + actionHint)}">${code}</span>
             </td>`;
           } else if (holName) {
             rowCells += `<td class="p-0.5 text-center border-l border-slate-200/70 ${cellBg}" title="KL Public Holiday: ${holName}">
@@ -5784,6 +5820,95 @@ html[data-theme="light"] #leavePlannerGridTable tbody > tr:hover > td.sticky:not
           </tr>
         `;
       }).join("");
+
+      // HR-only direct actions on Leave Planner badges:
+      // AL -> Tag as EL; app-tagged EL -> Undo EL Tag.
+      tbody.querySelectorAll(".oh-leave-code[data-leave-action]").forEach((badge) => {
+        const runPlannerAction = async () => {
+          if (!isSupervisorOrAbove()) {
+            showToast("Only HR / Manager roles can change leave classification.", true);
+            return;
+          }
+          const target = allLeaveRequests.find((x) => x.id === badge.dataset.leaveId);
+          if (!target || target.status !== "Approved") {
+            showToast("This approved leave record is no longer available. Please refresh the planner.", true);
+            return;
+          }
+
+          const action = badge.dataset.leaveAction;
+          if (action === "TAG_AS_EL") {
+            if (target.leaveType !== "AL" || target.isElTagged) {
+              showToast("This record is no longer eligible for Tag as EL.", true);
+              return;
+            }
+            if (!window.confirm("Tag this approved AL record as EL? The original AL type and audit history will be retained.")) return;
+            try {
+              await updateDoc(doc(db, "leaves", target.id), {
+                leaveType: "EL",
+                originalLeaveTypeBeforeEL: target.leaveType,
+                isElTagged: true,
+                isElTagReverted: false,
+                elTaggedBy: currentUserProfile.fullName,
+                elTaggedByUid: currentUserUid,
+                elTaggedAt: serverTimestamp(),
+                actionBy: currentUserProfile.fullName,
+                actionByUid: currentUserUid,
+                auditTrail: arrayUnion({
+                  action: "TAG_AS_EL",
+                  originalLeaveType: target.leaveType,
+                  changedLeaveType: "EL",
+                  actionBy: currentUserProfile.fullName,
+                  actionByUid: currentUserUid,
+                  actionAt: new Date().toISOString()
+                })
+              });
+              showToast("Tagged as EL. Original AL details and audit history retained.");
+              await loadLeaveRequests();
+              if (isSupervisorOrAbove()) renderDashboard();
+            } catch (err) {
+              showToast(`Error tagging leave as EL: ${err.message}`, true);
+            }
+          } else if (action === "UNDO_EL_TAG") {
+            if (target.leaveType !== "EL" || !target.isElTagged || target.isElTagReverted || !target.originalLeaveTypeBeforeEL) {
+              showToast("This EL record has no active reversible AL tag.", true);
+              return;
+            }
+            if (!window.confirm(`Undo the EL tag and restore ${target.originalLeaveTypeBeforeEL}? The original application and audit history will remain.`)) return;
+            try {
+              await updateDoc(doc(db, "leaves", target.id), {
+                leaveType: target.originalLeaveTypeBeforeEL,
+                isElTagReverted: true,
+                elTagRevertedBy: currentUserProfile.fullName,
+                elTagRevertedByUid: currentUserUid,
+                elTagRevertedAt: serverTimestamp(),
+                actionBy: currentUserProfile.fullName,
+                actionByUid: currentUserUid,
+                auditTrail: arrayUnion({
+                  action: "UNDO_EL_TAG",
+                  restoredLeaveType: target.originalLeaveTypeBeforeEL,
+                  previouslyChangedTo: "EL",
+                  actionBy: currentUserProfile.fullName,
+                  actionByUid: currentUserUid,
+                  actionAt: new Date().toISOString()
+                })
+              });
+              showToast(`EL tag undone. Original ${target.originalLeaveTypeBeforeEL} restored; audit history retained.`);
+              await loadLeaveRequests();
+              if (isSupervisorOrAbove()) renderDashboard();
+            } catch (err) {
+              showToast(`Error undoing EL tag: ${err.message}`, true);
+            }
+          }
+        };
+
+        badge.addEventListener("click", runPlannerAction);
+        badge.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            runPlannerAction();
+          }
+        });
+      });
     }
 
     // ==================== KL PUBLIC HOLIDAYS MODAL & CUSTOM HOLIDAY SYNC ====================
