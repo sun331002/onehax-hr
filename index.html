@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OneHax | HR Portal V3.8</title>
+  <title>OneHax | HR Portal V3.9</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -598,7 +598,7 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
 }
 </style>
 
-  <meta name="onehax-version" content="V3.8" />
+  <meta name="onehax-version" content="V3.9" />
 
 <style id="onehax-v3-4-weekend-column-contrast-fix">
 /* V3.4: make weekend columns visibly distinct from weekdays across the full planner grid.
@@ -853,6 +853,31 @@ html[data-theme="dark"] body #appView nav button.tab-btn:focus-visible {
   outline-offset:2px !important;
 }
 
+</style>
+
+
+<style id="onehax-v3-9-light-table-hover">
+/* V3.9 — stronger Light Theme row hover for Staff Directory and Leave Planner only. */
+html[data-theme="light"] #directoryTableBody > tr:hover > td {
+  background-color:#C3D5E6 !important;
+  transition:background-color .12s ease;
+}
+html[data-theme="light"] #leavePlannerGridTable tbody > tr:hover > td:not(.oh-weekend-col):not(.oh-holiday-col) {
+  background-color:#B9CCDE !important;
+  transition:background-color .12s ease;
+}
+/* Keep weekend columns distinct while still showing the hovered row. */
+html[data-theme="light"] #leavePlannerGridTable tbody > tr:hover > td.oh-weekend-col {
+  background-color:#A9C0D5 !important;
+}
+/* Preserve the separate public-holiday amber identity during row hover. */
+html[data-theme="light"] #leavePlannerGridTable tbody > tr:hover > td.oh-holiday-col {
+  background-color:#E8D096 !important;
+}
+/* Sticky identity columns participate in the row highlight too. */
+html[data-theme="light"] #leavePlannerGridTable tbody > tr:hover > td.sticky:not(.oh-weekend-col):not(.oh-holiday-col) {
+  background-color:#B9CCDE !important;
+}
 </style>
 
 </head>
