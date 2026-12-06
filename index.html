@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OneHax | HR Portal V3.11</title>
+  <title>OneHax | HR Portal V3.12</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -598,7 +598,7 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
 }
 </style>
 
-  <meta name="onehax-version" content="V3.11" />
+  <meta name="onehax-version" content="V3.12" />
 
 <style id="onehax-v3-4-weekend-column-contrast-fix">
 /* V3.4: make weekend columns visibly distinct from weekdays across the full planner grid.
@@ -920,6 +920,7 @@ html[data-theme="light"] #leavePlannerGridTable tbody > tr:hover > td.sticky:not
 /* V3.11 — actionable Leave Planner badges for HR / Manager roles. */
 .oh-leave-code-action {
   cursor:pointer !important;
+  outline:1px solid rgba(35,105,160,.65) !important;
   outline-offset:2px;
   box-shadow:0 0 0 1px rgba(35,105,160,.35);
 }
@@ -5780,10 +5781,12 @@ html[data-theme="dark"] .oh-leave-code-action {
             const hoverTitle = (canSeePrivate || emp.uid === currentUserUid)
               ? `${match.leaveType} (${w}d): ${match.reason}`
               : `${match.leaveType} (${w}d)`;
+            // The Planner's displayed leaveType is the source of truth for the available action.
+            // Do not hide an AL action because of stale legacy isElTagged metadata.
             const plannerAction = canSeePrivate
-              ? (match.leaveType === "AL" && !match.isElTagged
+              ? (match.leaveType === "AL"
                   ? "TAG_AS_EL"
-                  : (match.leaveType === "EL" && match.isElTagged && !match.isElTagReverted && match.originalLeaveTypeBeforeEL
+                  : (match.leaveType === "EL" && match.isElTagged === true && match.isElTagReverted !== true && match.originalLeaveTypeBeforeEL
                       ? "UNDO_EL_TAG"
                       : ""))
               : "";
@@ -5837,8 +5840,9 @@ html[data-theme="dark"] .oh-leave-code-action {
 
           const action = badge.dataset.leaveAction;
           if (action === "TAG_AS_EL") {
-            if (target.leaveType !== "AL" || target.isElTagged) {
-              showToast("This record is no longer eligible for Tag as EL.", true);
+            // AL remains eligible even if legacy tag flags are stale; current leaveType is authoritative.
+            if (target.leaveType !== "AL") {
+              showToast("This record is no longer Annual Leave. Refresh the planner and try again.", true);
               return;
             }
             if (!window.confirm("Tag this approved AL record as EL? The original AL type and audit history will be retained.")) return;
