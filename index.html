@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OneHax | HR Portal V3.5</title>
+  <title>OneHax | HR Portal V3.6</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -598,7 +598,7 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
 }
 </style>
 
-  <meta name="onehax-version" content="V3.5" />
+  <meta name="onehax-version" content="V3.6" />
 
 <style id="onehax-v3-4-weekend-column-contrast-fix">
 /* V3.4: make weekend columns visibly distinct from weekdays across the full planner grid.
@@ -763,6 +763,24 @@ html[data-theme="dark"] #dashboardTab [id^="dashMetric"] {
   border-left:0 !important; border-right:0 !important; border-bottom:0 !important;
   box-shadow:none !important;
 }
+
+
+/* OneHax HR Portal V3.6 — dark theme page background correction.
+   Replace the overly bright blue outer canvas with the deep slate tone
+   used by the checked Company Announcements surface. Keep inner cards,
+   controls, active tabs, and status colors on their existing layers. */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color:#202F40 !important;
+}
+html[data-theme="dark"] body {
+  background:#202F40 !important;
+  color:#EAF0F6 !important;
+}
+html[data-theme="dark"] #appView {
+  background:transparent !important;
+}
+
 </style>
 
 </head>
