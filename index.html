@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OneHax | Human Resources Portal V3.13</title>
+  <title>OneHax | Human Resources Portal V3.14</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -598,7 +598,7 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
 }
 </style>
 
-  <meta name="onehax-version" content="V3.13" />
+  <meta name="onehax-version" content="V3.14" />
 
 <style id="onehax-v3-4-weekend-column-contrast-fix">
 /* Planner styling: make weekend columns visibly distinct from weekdays across the full planner grid.
@@ -963,6 +963,52 @@ html[data-theme="dark"] #portalFooter > div:nth-child(3) {
   color:#9FB0C1 !important;
 }
 html[data-theme="dark"] #portalFooter strong { color:#8FC5EE !important; }
+</style>
+
+
+<style id="onehax-v3-14-undo-footer-fix">
+/* V3.14 — ensure Undo EL Tag reads as an active action in both themes. */
+#appView .undo-el-btn {
+  background-color:#DCE8F3 !important;
+  color:#173D63 !important;
+  border:1px solid #8FAFCB !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+  filter:none !important;
+  font-weight:800 !important;
+}
+#appView .undo-el-btn:hover {
+  background-color:#C2D8EA !important;
+  color:#123653 !important;
+  border-color:#6F9FC6 !important;
+}
+html[data-theme="dark"] #appView .undo-el-btn {
+  background-color:#36516B !important;
+  color:#FFFFFF !important;
+  border:1px solid #7896B2 !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+  filter:none !important;
+}
+html[data-theme="dark"] #appView .undo-el-btn:hover {
+  background-color:#456987 !important;
+  color:#FFFFFF !important;
+  border-color:#A6C2DA !important;
+}
+
+/* Reduce the two creator-credit lines by 40%; keep copyright legible. */
+#portalFooter > div:first-child {
+  font-size:8.4px !important;
+  line-height:1.35 !important;
+}
+#portalFooter > div:nth-child(2) {
+  font-size:7.2px !important;
+  line-height:1.4 !important;
+}
+#portalFooter {
+  padding-top:8px !important;
+  padding-bottom:8px !important;
+}
 </style>
 
 </head>
