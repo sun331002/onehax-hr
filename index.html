@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OneHax | HR Portal V3.3</title>
+  <title>OneHax | HR Portal V3.5</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -598,7 +598,7 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
 }
 </style>
 
-  <meta name="onehax-version" content="V3.3" />
+  <meta name="onehax-version" content="V3.5" />
 
 <style id="onehax-v3-4-weekend-column-contrast-fix">
 /* V3.4: make weekend columns visibly distinct from weekdays across the full planner grid.
@@ -630,6 +630,138 @@ html[data-theme="dark"] #leavePlannerGridTable thead th.oh-holiday-col,
 html[data-theme="dark"] #leavePlannerGridTable tbody td.oh-holiday-col,
 html[data-theme="dark"] #leavePlannerGridTable tbody tr:hover td.oh-holiday-col {
   background-color:#66542F !important; color:#FFE8B4 !important;
+}
+</style>
+
+
+<style id="onehax-v3-5-final-ui-consistency">
+/* OneHax HR Portal V3.5 — final UI consistency layer.
+   This layer intentionally changes presentation only; existing Firebase/business logic is preserved. */
+:root {
+  --oh-page:#E7EDF3;
+  --oh-shell:#EAF0F6;
+  --oh-surface:#E3EBF3;
+  --oh-surface-2:#DCE6F0;
+  --oh-card:#F3F7FA;
+  --oh-input:#FFFFFF;
+  --oh-ink:#24364A;
+  --oh-muted:#60758B;
+  --oh-border:#C8D5E2;
+  --oh-action:#286DA8;
+  --oh-action-hover:#1E5688;
+}
+html, body { min-height:100%; }
+body { background:var(--oh-page) !important; color:var(--oh-ink) !important; }
+#appView { background:transparent !important; }
+#globalAnnouncementBar { position:static !important; inset:auto !important; transform:none !important; }
+
+/* All navigation tabs share the same visual system. */
+#appView nav .tab-btn,
+#appView nav .tab-btn.oh-tab-inactive {
+  background:#E4EBF2 !important; color:#263B50 !important;
+  border:1px solid #CFD9E4 !important;
+  box-shadow:0 1px 2px rgba(28,52,76,.05) !important;
+}
+#appView nav .tab-btn:hover,
+#appView nav .tab-btn.oh-tab-inactive:hover {
+  background:#D8E4EF !important; color:#1F3E5A !important;
+  border-color:#AFC3D6 !important;
+}
+#appView nav .tab-btn.oh-tab-active {
+  background:#286DA8 !important; color:#FFFFFF !important;
+  border:1px solid #286DA8 !important;
+  box-shadow:0 4px 10px rgba(40,109,168,.17) !important;
+}
+#appView nav .tab-btn.oh-tab-active:hover {
+  background:#1E5688 !important; border-color:#1E5688 !important;
+}
+
+/* Consistent hover, focus, disabled, and motion feedback for action buttons. */
+#appView button:not(.tab-btn):not(.theme-toggle),
+#loginView button {
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,
+             box-shadow .16s ease,filter .16s ease,transform .16s ease !important;
+}
+#appView button:not(:disabled):not(.tab-btn):not(.theme-toggle):hover,
+#loginView button:not(:disabled):hover {
+  filter:brightness(.94);
+}
+#appView button:disabled, #loginView button:disabled {
+  cursor:not-allowed !important; opacity:.55 !important; filter:none !important;
+}
+#appView button:focus-visible, #loginView button:focus-visible {
+  outline:3px solid rgba(40,109,168,.32) !important; outline-offset:2px !important;
+}
+
+/* Weekend tint is continuous through the planner body; holidays retain their distinct amber cue. */
+#leavePlannerGridTable thead th.oh-weekend-col {
+  background:#C9D9E8 !important; color:#24435F !important;
+}
+#leavePlannerGridTable tbody td.oh-weekend-col,
+#leavePlannerGridTable tbody tr:hover td.oh-weekend-col {
+  background:#D5E1EC !important;
+}
+#leavePlannerGridTable thead th.oh-holiday-col,
+#leavePlannerGridTable tbody td.oh-holiday-col,
+#leavePlannerGridTable tbody tr:hover td.oh-holiday-col {
+  background:#F4DFAE !important; color:#694B18 !important;
+}
+/* Keep the frozen employee-name column distinct without overriding date-column tint. */
+#leavePlannerGridTable tbody td.sticky {
+  background:#F3F7FA !important;
+}
+
+/* Remove accidental extra framing from dashboard KPI values and descriptions. */
+#dashboardTab [id^="dashMetric"] {
+  border-left:0 !important; border-right:0 !important; border-bottom:0 !important;
+  box-shadow:none !important;
+}
+
+/* Dark mode: one coherent slate palette and explicit weekend/holiday contrast. */
+html[data-theme="dark"] {
+  color-scheme:dark;
+  --oh-page:#182432;
+  --oh-shell:#202F40;
+  --oh-surface:#25384B;
+  --oh-surface-2:#293B50;
+  --oh-card:#304154;
+  --oh-input:#293B50;
+  --oh-ink:#EAF0F6;
+  --oh-muted:#C0CCDA;
+  --oh-border:#40566D;
+}
+html[data-theme="dark"] body { background:#182432 !important; color:#EAF0F6 !important; }
+html[data-theme="dark"] #appView { color:#EAF0F6 !important; }
+html[data-theme="dark"] #appView nav .tab-btn,
+html[data-theme="dark"] #appView nav .tab-btn.oh-tab-inactive {
+  background:#26394D !important; color:#E4EDF6 !important; border-color:#40566D !important;
+}
+html[data-theme="dark"] #appView nav .tab-btn:hover,
+html[data-theme="dark"] #appView nav .tab-btn.oh-tab-inactive:hover {
+  background:#344C63 !important; color:#FFFFFF !important; border-color:#607A93 !important;
+}
+html[data-theme="dark"] #appView nav .tab-btn.oh-tab-active,
+html[data-theme="dark"] #appView nav .tab-btn.oh-tab-active:hover {
+  background:#367FB5 !important; color:#FFFFFF !important; border-color:#367FB5 !important;
+}
+html[data-theme="dark"] #leavePlannerGridTable thead th.oh-weekend-col {
+  background:#496985 !important; color:#F1F6FB !important;
+}
+html[data-theme="dark"] #leavePlannerGridTable tbody td.oh-weekend-col,
+html[data-theme="dark"] #leavePlannerGridTable tbody tr:hover td.oh-weekend-col {
+  background:#3A536C !important;
+}
+html[data-theme="dark"] #leavePlannerGridTable thead th.oh-holiday-col,
+html[data-theme="dark"] #leavePlannerGridTable tbody td.oh-holiday-col,
+html[data-theme="dark"] #leavePlannerGridTable tbody tr:hover td.oh-holiday-col {
+  background:#66542F !important; color:#FFE8B4 !important;
+}
+html[data-theme="dark"] #leavePlannerGridTable tbody td.sticky {
+  background:#293B50 !important; color:#EAF0F6 !important;
+}
+html[data-theme="dark"] #dashboardTab [id^="dashMetric"] {
+  border-left:0 !important; border-right:0 !important; border-bottom:0 !important;
+  box-shadow:none !important;
 }
 </style>
 
@@ -1130,7 +1262,7 @@ html[data-theme="dark"] #leavePlannerGridTable tbody tr:hover td.oh-holiday-col 
       </div>
 
       <!-- Bottom Action Row -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 gap-4">
         <div id="dashAnnouncementsLegacyCard" class="bg-[#E3C5D5] rounded-2xl shadow-sm border-2 border-[#FFF7E6] p-4 shadow-xs">
           <div class="flex items-center justify-between mb-2.5">
             <h3 class="text-sm font-extrabold text-[#3B2638]">Company Announcements</h3>
@@ -1138,35 +1270,6 @@ html[data-theme="dark"] #leavePlannerGridTable tbody tr:hover td.oh-holiday-col 
           </div>
           <div id="dashAnnouncementsLegacyList" class="space-y-2.5 text-xs">
             <p class="text-slate-600 font-medium">No announcements posted yet.</p>
-          </div>
-        </div>
-
-        <div class="lg:col-span-2 bg-[#E3C5D5] rounded-2xl shadow-sm border-2 border-[#FFF7E6] p-4 shadow-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <div>
-              <h3 class="text-sm font-extrabold text-[#3B2638]">Recent Leave Activity &amp; Pending Approvals</h3>
-              <p class="text-xs font-medium text-slate-600">2nd+ Emergency Leave (EL) in the same month is flagged in crimson</p>
-            </div>
-            <button type="button" onclick="document.querySelector('[data-tab=plannerTab]').click()" class="text-xs font-bold text-[#6D4368] hover:underline">
-              Open Leave Planner &rarr;
-            </button>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="border-b border-slate-300 text-slate-700 uppercase bg-[#F4E6EC]">
-                  <th class="py-2 px-2.5 font-bold">Employee</th>
-                  <th class="py-2 px-2.5 font-bold">Type &amp; Session</th>
-                  <th class="py-2 px-2.5 font-bold">Dates</th>
-                  <th class="py-2 px-2.5 font-bold">Reason</th>
-                  <th class="py-2 px-2.5 font-bold">Status</th>
-                  <th class="py-2 px-2.5 font-bold text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody id="dashLeaveFeedBody" class="divide-y divide-slate-200 text-[#3B2638]">
-                <tr><td colspan="6" class="py-4 text-center text-slate-600">No recent leave records.</td></tr>
-              </tbody>
-            </table>
           </div>
         </div>
       </div>
@@ -5911,22 +6014,7 @@ html[data-theme="dark"] #leavePlannerGridTable tbody tr:hover td.oh-holiday-col 
 
       document.getElementById("dashDonutTotal").textContent = activeStaff.length;
       document.getElementById("dashDonutRing").style.background = activeStaff.length ? `conic-gradient(${stops.join(", ")})` : "conic-gradient(#CBD5E1 0% 100%)";
-
-      const feedBody = document.getElementById("dashLeaveFeedBody");
-      const recentLeaves = [...allLeaveRequests].filter((l) => filteredUids.has(l.employeeUid)).reverse().slice(0, 6);
-      if (recentLeaves.length === 0) {
-        feedBody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-slate-500">No recent leave records.</td></tr>`;
-      } else {
-        feedBody.innerHTML = recentLeaves.map((l) => `
-          <tr class="${l.isSecondPlusEl ? "bg-rose-50" : ""}">
-            <td class="py-2 px-2.5 font-bold text-[#3B2638]">${l.fullName}</td>
-            <td class="py-2 px-2.5 font-bold text-[#5A3455]">${l.leaveType} (${l.session}) ${l.isSecondPlusEl ? `<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px]">2nd+ EL</span>` : ""}</td>
-            <td class="py-2 px-2.5 text-slate-700">${l.startDate} (${l.daysCount}d)</td>
-            <td class="py-2 px-2.5 text-slate-700 truncate max-w-[180px]">${l.reason}</td>
-            <td class="py-2 px-2.5 font-bold ${l.status === "Approved" ? "text-emerald-700" : l.status === "Pending" ? "text-amber-700" : "text-rose-700"}">${l.status}</td>
-            <td class="py-2 px-2.5 text-right text-slate-600">${l.actionBy || "-"}</td>
-          </tr>`).join("");
-      }
+      // Dashboard leave-activity feed was intentionally removed; leave data and planner logic remain intact.
       await renderMonthlyIncentiveRegister();
     }
 
