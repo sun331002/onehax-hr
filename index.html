@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OneHax | HR Portal V3.6</title>
+  <title>OneHax | HR Portal V3.7</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -598,7 +598,7 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
 }
 </style>
 
-  <meta name="onehax-version" content="V3.6" />
+  <meta name="onehax-version" content="V3.7" />
 
 <style id="onehax-v3-4-weekend-column-contrast-fix">
 /* V3.4: make weekend columns visibly distinct from weekdays across the full planner grid.
@@ -6691,6 +6691,16 @@ html[data-theme="dark"] #appView {
   function applyTheme() {
     root.setAttribute('data-theme-mode', mode);
     root.setAttribute('data-theme', mode);
+
+    // Set the outer page canvas directly as well as through CSS.
+    // This prevents a legacy/background rule from leaving the gutters bright blue.
+    const pageBackground = mode === 'dark' ? '#202F40' : '#E7EDF3';
+    root.style.setProperty('background-color', pageBackground, 'important');
+    if (document.body) {
+      document.body.style.setProperty('background-color', pageBackground, 'important');
+      document.body.style.setProperty('background-image', 'none', 'important');
+    }
+
     document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
       const text = button.querySelector('span');
       if (text) text.textContent = `Theme: ${mode === 'dark' ? 'Dark' : 'Light'}`;
