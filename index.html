@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OneHax | HR Portal V3.9</title>
+  <title>OneHax | HR Portal V3.10</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -598,7 +598,7 @@ html[data-theme="dark"] #appView .theme-toggle { color:#FFFFFF !important; }
 }
 </style>
 
-  <meta name="onehax-version" content="V3.9" />
+  <meta name="onehax-version" content="V3.10" />
 
 <style id="onehax-v3-4-weekend-column-contrast-fix">
 /* V3.4: make weekend columns visibly distinct from weekdays across the full planner grid.
@@ -877,6 +877,42 @@ html[data-theme="light"] #leavePlannerGridTable tbody > tr:hover > td.oh-holiday
 /* Sticky identity columns participate in the row highlight too. */
 html[data-theme="light"] #leavePlannerGridTable tbody > tr:hover > td.sticky:not(.oh-weekend-col):not(.oh-holiday-col) {
   background-color:#B9CCDE !important;
+}
+</style>
+
+
+<style id="onehax-v3-10-button-hover">
+/* V3.10 — stronger button interaction feedback in the main portal.
+   Keep tab navigation and disabled controls out of the generic hover treatment. */
+#appView button:not(:disabled):not(.tab-btn):not(.theme-toggle):not([aria-disabled="true"]) {
+  transition:
+    background-color .16s ease,
+    border-color .16s ease,
+    color .16s ease,
+    box-shadow .16s ease,
+    filter .16s ease !important;
+}
+#appView button:not(:disabled):not(.tab-btn):not(.theme-toggle):not([aria-disabled="true"]):hover {
+  filter:brightness(.88) !important;
+  box-shadow:0 3px 9px rgba(17,39,61,.18) !important;
+}
+#appView button:disabled,
+#appView button[aria-disabled="true"] {
+  filter:none !important;
+  box-shadow:none !important;
+  transform:none !important;
+  cursor:not-allowed !important;
+}
+#appView button:not(:disabled):not(.tab-btn):not(.theme-toggle):focus-visible {
+  outline:3px solid rgba(74,151,211,.55) !important;
+  outline-offset:2px !important;
+}
+/* Preserve the destructive-action color family; only deepen it on hover. */
+#appView button:not(:disabled):not(.tab-btn):not(.theme-toggle)[class*="red"]:hover,
+#appView button:not(:disabled):not(.tab-btn):not(.theme-toggle)[class*="rose"]:hover,
+#appView button:not(:disabled):not(.tab-btn):not(.theme-toggle)[class*="danger"]:hover {
+  filter:brightness(.86) !important;
+  box-shadow:0 3px 9px rgba(125,28,40,.20) !important;
 }
 </style>
 
