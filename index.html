@@ -1047,6 +1047,30 @@ html[data-theme="dark"] #portalFooter .portal-credit-line span {
 }
 </style>
 
+
+<style id="onehax-footer-font-final-override">
+/* Final override: outrank legacy #portalFooter > div:first-child 8.4px rule. */
+#portalFooter > div:first-child.portal-credit-line {
+  font-family:Inter, sans-serif !important;
+  font-size:11pt !important;
+  line-height:1.45 !important;
+  font-weight:600 !important;
+  letter-spacing:0 !important;
+  color:#526B83 !important;
+}
+#portalFooter > div:first-child.portal-credit-line strong,
+#portalFooter > div:first-child.portal-credit-line span {
+  font-size:inherit !important;
+  font-weight:inherit !important;
+  color:inherit !important;
+}
+html[data-theme="dark"] #portalFooter > div:first-child.portal-credit-line,
+html[data-theme="dark"] #portalFooter > div:first-child.portal-credit-line strong,
+html[data-theme="dark"] #portalFooter > div:first-child.portal-credit-line span {
+  color:#C2D0DE !important;
+}
+</style>
+
 </head>
 <body class="min-h-screen font-sans antialiased text-[#3B2638] selection:bg-[#B58DAF] selection:text-white">
 
