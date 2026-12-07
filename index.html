@@ -1071,6 +1071,28 @@ html[data-theme="dark"] #portalFooter > div:first-child.portal-credit-line span 
 }
 </style>
 
+
+
+<style id="onehax-final-verified-credit-11pt">
+  /* Explicitly outrank the legacy #portalFooter > div:first-child 8.4px rule. */
+  #portalFooter > div:first-child.portal-credit-line,
+  #portalFooter > div:first-child.portal-credit-line strong,
+  #portalFooter > div:first-child.portal-credit-line span {
+    font-family: Inter, sans-serif !important;
+    font-size: 11pt !important;
+    line-height: 1.45 !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    color: #526B83 !important;
+  }
+  html[data-theme="dark"] #portalFooter > div:first-child.portal-credit-line,
+  html[data-theme="dark"] #portalFooter > div:first-child.portal-credit-line strong,
+  html[data-theme="dark"] #portalFooter > div:first-child.portal-credit-line span {
+    color: #C2D0DE !important;
+  }
+</style>
+
+
 </head>
 <body class="min-h-screen font-sans antialiased text-[#3B2638] selection:bg-[#B58DAF] selection:text-white">
 
@@ -2353,7 +2375,7 @@ html[data-theme="dark"] #portalFooter > div:first-child.portal-credit-line span 
 
     <!-- OneHax creator credit footer -->
     <footer id="portalFooter" class="mt-5 rounded-2xl border px-4 py-3 text-center">
-      <div class="portal-credit-line">
+      <div class="portal-credit-line" style="font-size:11pt !important; line-height:1.45 !important;">
         <strong>OneHax Human Resources Portal</strong>
         <span aria-hidden="true"> | </span>
         <span>Concept, Design &amp; Development by Sun Chia</span>
